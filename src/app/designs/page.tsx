@@ -17,6 +17,7 @@ import wildroot from "@/imports/designs/wildroot.jpg";
 import thestarIcons from "@/imports/designs/thestar-icons.jpg";
 import bimbApp from "@/imports/designs/bimb-app.jpg";
 import rainingCheese from "@/imports/designs/raining-cheese.jpg";
+import sayurRuntuh from "@/imports/designs/sayur-runtuh.jpg";
 
 type Design = {
   id: number;
@@ -34,6 +35,7 @@ export default function Designs() {
     { id: 8, title: "The Star App Icon Refresh", category: "Icon Design", image: thestarIcons },
     { id: 9, title: "Banking App Quick Transfer", category: "Mobile App Concept", image: bimbApp },
     { id: 10, title: "It's Raining Cheese", category: "Sponsored Game · Kuali × Anchor", image: rainingCheese },
+    { id: 11, title: "Sayur Runtuh", category: "Sponsored Game · Kuali", image: sayurRuntuh },
     { id: 1, title: "Rewards Landing Page", category: "Web UI", image: dribbble1 },
     { id: 2, title: "Reward Theme & Dark Mode", category: "Mobile UI", image: dribbble2 },
     { id: 3, title: "iOS 26 Liquid Glass", category: "App Design", image: dribbble3 },
