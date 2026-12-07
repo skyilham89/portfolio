@@ -9,10 +9,19 @@ import carsifuGallery3 from "@/imports/carsifu-gallery-3.png";
 import starwebGallery1 from "@/imports/starweb-gallery-1.png";
 import starwebGallery2 from "@/imports/starweb-gallery-2.png";
 import starwebGallery3 from "@/imports/starweb-gallery-3.png";
+import kiranaCover from "@/imports/kirana-cover.png";
+import kiranaGallery1 from "@/imports/kirana-gallery-1.png";
+import kiranaGallery2 from "@/imports/kirana-gallery-2.png";
+import kiranaGallery3 from "@/imports/kirana-gallery-3.png";
 
 export type Highlight = {
   title: string;
   description: string;
+};
+
+export type Section = {
+  heading: string;
+  paragraphs: string[];
 };
 
 export type CaseStudy = {
@@ -22,6 +31,8 @@ export type CaseStudy = {
   description: string;
   about: string[];
   highlights: Highlight[];
+  // Optional extra sections shown after the overview (e.g. "The challenge").
+  sections?: Section[];
   role: string;
   duration: string;
   tools: string[];
@@ -36,10 +47,61 @@ export type CaseStudy = {
   // gallery on the detail page. While empty, placeholders are shown so you know
   // where to drop your own screenshots.
   gallery: (string | StaticImageData)[];
+  // Leave as "" when there is no Behance post; the link is then hidden.
   behanceUrl: string;
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "kirana-media-super-app",
+    title: "Kirana Media Super-App",
+    client: "Star Media Group",
+    description:
+      "One mobile app that brings Star Media Group's Malay-language news, radio, TV and video together, with a personalised feed and a media player that keeps playing as you browse.",
+    about: [
+      "Kirana brings content from Star Media Group's Malay-language brands, including mStar, Majoriti and Suria, into a single app. People can read the news, listen to radio and podcasts, and watch live TV and curated YouTube videos without switching between apps.",
+      "I designed the app end to end over 14 weeks, from structuring the content and navigation to the final iOS and Android screens. The app has been delivered.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "Putting articles, audio and video in one app could easily overwhelm people. The design had to stay simple for a wide range of readers, load quickly, play media smoothly on iOS and Android, and make sharing to social media easy.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "A home for every format",
+        description:
+          "Separate tabs for reading, listening and watching (Baca, Dengar, Tonton) give each format its own space, so text, audio and video don't compete on one crowded screen.",
+      },
+      {
+        title: "A player that follows you",
+        description:
+          "Radio, podcasts and videos keep playing in a mini-player while people carry on browsing, so changing format never stops what they're listening to.",
+      },
+      {
+        title: "My Picks personalisation",
+        description:
+          "Readers choose the topics they care about, from courts and business to sport and entertainment, and get a 'Pilihan Saya' (My Picks) feed built around them.",
+      },
+      {
+        title: "Recommended across brands",
+        description:
+          "The home screen mixes recommended stories from mStar, Majoriti and other brands with the latest updates for each format.",
+      },
+    ],
+    role: "UI/UX Designer",
+    duration: "14 Weeks",
+    tools: ["Adobe XD", "Illustrator", "Photoshop"],
+    year: "2021",
+    tags: ["Mobile App", "Product Design", "UI/UX"],
+    image: kiranaCover,
+    heroImage: kiranaCover,
+    gallery: [kiranaGallery1, kiranaGallery2, kiranaGallery3],
+    behanceUrl: "",
+  },
   {
     slug: "starcarsifu-website-redesign",
     title: "StarCarSifu Website Redesign",

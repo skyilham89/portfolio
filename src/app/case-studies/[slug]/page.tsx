@@ -74,6 +74,15 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
           ))}
         </section>
 
+        {study.sections?.map((section) => (
+          <section key={section.heading} className={styles.section}>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </section>
+        ))}
+
         <section className={styles.section}>
           <h2>Key Highlights</h2>
           <div className={styles.highlights}>
@@ -100,16 +109,18 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
           <Gallery images={study.gallery} title={study.title} />
         </section>
 
-        <section className={styles.section}>
-          <a
-            href={study.behanceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.behanceLink}
-          >
-            View the full case study on Behance &rarr;
-          </a>
-        </section>
+        {study.behanceUrl && (
+          <section className={styles.section}>
+            <a
+              href={study.behanceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.behanceLink}
+            >
+              View the full case study on Behance &rarr;
+            </a>
+          </section>
+        )}
       </div>
     </article>
   );
