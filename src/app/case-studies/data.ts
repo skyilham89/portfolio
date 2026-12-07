@@ -13,6 +13,23 @@ import kiranaCover from "@/imports/kirana-cover.png";
 import kiranaGallery1 from "@/imports/kirana-gallery-1.png";
 import kiranaGallery2 from "@/imports/kirana-gallery-2.png";
 import kiranaGallery3 from "@/imports/kirana-gallery-3.png";
+import subscriptionCover from "@/imports/subscription-cover.jpg";
+import subscriptionGallery1 from "@/imports/subscription-gallery-1.jpg";
+import subscriptionGallery2 from "@/imports/subscription-gallery-2.jpg";
+import subscriptionGallery3 from "@/imports/subscription-gallery-3.jpg";
+import subscriptionGallery4 from "@/imports/subscription-gallery-4.jpg";
+import designSystemCover from "@/imports/design-system-cover.jpg";
+import designSystemGallery1 from "@/imports/design-system-gallery-1.jpg";
+import designSystemGallery2 from "@/imports/design-system-gallery-2.jpg";
+import designSystemGallery3 from "@/imports/design-system-gallery-3.jpg";
+import starpropertyCover from "@/imports/starproperty-cover.jpg";
+import starpropertyGallery1 from "@/imports/starproperty-gallery-1.jpg";
+import starpropertyGallery2 from "@/imports/starproperty-gallery-2.jpg";
+import starpropertyGallery3 from "@/imports/starproperty-gallery-3.jpg";
+import ekuntumCover from "@/imports/ekuntum-cover.jpg";
+import ekuntumGallery1 from "@/imports/ekuntum-gallery-1.jpg";
+import ekuntumGallery2 from "@/imports/ekuntum-gallery-2.jpg";
+import ekuntumGallery3 from "@/imports/ekuntum-gallery-3.jpg";
 
 export type Highlight = {
   title: string;
@@ -185,6 +202,206 @@ const allCaseStudies: CaseStudy[] = [
     heroImage: starwebCover,
     gallery: [starwebGallery1, starwebGallery2, starwebGallery3],
     behanceUrl: "https://www.behance.net/gallery/213353481/Web-Redesign",
+  },
+  {
+    slug: "star-digital-access-subscription",
+    title: "The Star Digital Access Subscription",
+    client: "The Star (Star Media Group)",
+    description:
+      "A redesign of The Star's paid subscription page and purchase flow for desktop, tablet and mobile, shaped by a review of more than 10 international news publishers.",
+    about: [
+      "The Star Digital Access is the paid plan for TheStar.com.my and The Star app. I redesigned its subscription page and purchase flow for desktop, tablet and mobile, from early research to developer handoff. The new design is live.",
+      "Before designing, I compared how more than 10 international news publishers present their plans, including bundles, student and group offers, and gift subscriptions.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "The old flow sent readers through several pages before they could pay, and the plans were hard to compare. Readers also met different prices on web and app, and bundle offers only appeared on a separate Newsstand site.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "Plans you can compare at a glance",
+        description:
+          "Monthly, 12-month (marked Best Value) and a one-month free trial sit side by side, with one shared list of what every plan includes.",
+      },
+      {
+        title: "Fewer steps to pay",
+        description:
+          "The flow is designed to cut the jump to a separate payment page, with payment options such as FPX and e-wallets shown up front.",
+      },
+      {
+        title: "A path for every reader",
+        description:
+          "Corporate and group rates, student pricing, promo and Newsstand codes, and clear links to ePaper and print bundles.",
+      },
+      {
+        title: "A welcome after subscribing",
+        description:
+          "New subscribers land on a 'Best stories to start reading' page, so their first visit shows them what they now have access to.",
+      },
+    ],
+    role: "UI/UX Designer",
+    duration: "Sep 2024 – 2025",
+    tools: ["Figma", "FigJam"],
+    year: "2025",
+    tags: ["Web Design", "UX Research", "Subscriptions"],
+    image: subscriptionCover,
+    heroImage: subscriptionCover,
+    gallery: [subscriptionGallery1, subscriptionGallery2, subscriptionGallery3, subscriptionGallery4],
+    behanceUrl: "",
+  },
+  {
+    slug: "news-design-system",
+    title: "News Design System (in progress)",
+    client: "The Star & Majoriti (Star Media Group)",
+    description:
+      "A shared Figma design system for Star Media Group's news websites, built so The Star and Majoriti can run on the same components while keeping their own look.",
+    about: [
+      "I'm building a shared Figma design system for Star Media Group's news websites, starting with The Star and Majoriti. One set of components powers both brands, which keep their own colours and logos.",
+      "To test it, I rebuilt around 20 real page templates with the system, including the home page, section pages such as Business and Lifestyle, the article page, For You, Bookmarks, My Library and Search. Together they use more than 4,000 component instances.",
+    ],
+    sections: [
+      {
+        heading: "Why a design system",
+        paragraphs: [
+          "Over time, each brand and page had grown its own versions of the same cards, buttons and menus. That made pages inconsistent and slowed down both designers and developers. The system is built for consistency, efficiency, scalability and better collaboration between the two teams.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "One system, many brands",
+        description:
+          "The Star in red and Majoriti in blue are built from the same components, so a fix or improvement reaches both sites at once.",
+      },
+      {
+        title: "Reusable building blocks",
+        description:
+          "Navigation, article cards, tabs, buttons, labels, widgets, ad slots, footers and an icon set, ready to assemble new pages quickly.",
+      },
+      {
+        title: "Tested on real pages",
+        description:
+          "Around 20 page templates rebuilt with the system to prove the components hold up across very different layouts.",
+      },
+      {
+        title: "Ready to roll out",
+        description:
+          "I've prepared a workshop to bring designers and developers onto the system once it's ready.",
+      },
+    ],
+    role: "UI/UX Designer",
+    duration: "Ongoing",
+    tools: ["Figma", "Figma Variables"],
+    year: "2025",
+    tags: ["Design System", "UI/UX", "Web Design"],
+    image: designSystemCover,
+    heroImage: designSystemCover,
+    gallery: [designSystemGallery1, designSystemGallery2, designSystemGallery3],
+    behanceUrl: "",
+  },
+  {
+    slug: "starproperty-website-redesign",
+    title: "StarProperty Website Redesign (in progress)",
+    client: "StarProperty (Star Media Group)",
+    description:
+      "A redesign of the StarProperty portal that starts with clear navigation, then rebuilds the key pages for buying, renting and new projects.",
+    about: [
+      "StarProperty is Star Media Group's property portal for buying, renting and new launches, along with property news, guides and events. I'm redesigning the site, starting with how people move around it.",
+      "I first mapped the full navigation for desktop and mobile, then designed the key pages: home, listings with list and map views, property details, new projects, virtual tours, news, pullouts, developer and agent pages, and property insights.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "The site does many jobs at once, from finding a home to reading market news. The navigation had to make the main paths obvious, both in a wide desktop menu and in a small mobile one.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "Navigation mapped first",
+        description:
+          "Every top-level menu, sub-menu and destination page mapped for desktop and mobile before any screens were designed.",
+      },
+      {
+        title: "Search up front",
+        description:
+          "The home page leads with a Buy/Rent switch and search by location, property type and price.",
+      },
+      {
+        title: "Help with the decision",
+        description:
+          "Property pages include a mortgage calculator, asking versus transacted price trends, travel time and nearby amenities.",
+      },
+      {
+        title: "Desktop and mobile",
+        description:
+          "Each page is designed for both sizes, with list and map views for listings.",
+      },
+    ],
+    role: "UI/UX Designer",
+    duration: "Ongoing",
+    tools: ["Figma", "FigJam"],
+    year: "2026",
+    tags: ["Information Architecture", "Web Design", "UI/UX"],
+    image: starpropertyCover,
+    heroImage: starpropertyCover,
+    gallery: [starpropertyGallery1, starpropertyGallery2, starpropertyGallery3],
+    behanceUrl: "",
+  },
+  {
+    slug: "e-kuntum-magazine-app",
+    title: "e-Kuntum Magazine App",
+    client: "Kuntum (Star Media Group)",
+    description:
+      "An iPhone and iPad app for Kuntum, Star Media Group's Malay-language children's magazine, bringing digital issues, videos and events together for kids and their parents.",
+    about: [
+      "Kuntum is Star Media Group's Malay-language magazine for children. e-Kuntum brings it to iPhone and iPad, with digital issues, animated videos and events in one app made for kids and their parents.",
+      "I designed the app for both phone and tablet, from onboarding and profiles to subscriptions and the App Store preview screens.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "The app serves two audiences at once. Children need something fun and easy to use, while parents need control over accounts, purchases and what their kids can see.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "Profiles for the whole family",
+        description:
+          "Parent accounts with separate child profiles, fun avatars and PIN protection.",
+      },
+      {
+        title: "Subscribe or buy single issues",
+        description:
+          "Monthly and yearly plans, in-app purchase, promo codes and back issues of the magazine.",
+      },
+      {
+        title: "More than a magazine",
+        description:
+          "Animated series, cooking and science videos, workshops and events, plus a download library for reading offline.",
+      },
+      {
+        title: "Find a stockist",
+        description:
+          "A map of shops selling the print magazine, so families can still buy a physical copy nearby.",
+      },
+    ],
+    role: "UI/UX Designer",
+    duration: "2020 – 2021",
+    tools: ["Adobe XD", "Illustrator", "Photoshop"],
+    year: "2021",
+    tags: ["Mobile App", "Tablet App", "UI/UX"],
+    image: ekuntumCover,
+    heroImage: ekuntumCover,
+    gallery: [ekuntumGallery1, ekuntumGallery2, ekuntumGallery3],
+    behanceUrl: "",
   },
 ];
 
