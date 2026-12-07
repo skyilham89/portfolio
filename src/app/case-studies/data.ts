@@ -51,7 +51,7 @@ export type CaseStudy = {
   behanceUrl: string;
 };
 
-export const caseStudies: CaseStudy[] = [
+const allCaseStudies: CaseStudy[] = [
   {
     slug: "kirana-media-super-app",
     title: "Kirana Media Super-App",
@@ -187,6 +187,11 @@ export const caseStudies: CaseStudy[] = [
     behanceUrl: "https://www.behance.net/gallery/213353481/Web-Redesign",
   },
 ];
+
+// Newest first. Studies from the same year keep the order they are listed in.
+export const caseStudies: CaseStudy[] = [...allCaseStudies].sort(
+  (a, b) => Number(b.year) - Number(a.year)
+);
 
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug);
