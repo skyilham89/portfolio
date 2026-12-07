@@ -10,6 +10,8 @@ import starwebGallery1 from "@/imports/starweb-gallery-1.png";
 import starwebGallery2 from "@/imports/starweb-gallery-2.png";
 import starwebGallery3 from "@/imports/starweb-gallery-3.png";
 import kiranaCover from "@/imports/kirana-cover.png";
+import carsifuPersonas from "@/imports/carsifu-personas.jpg";
+import carsifuProcess from "@/imports/carsifu-process.jpg";
 import kiranaGallery1 from "@/imports/kirana-gallery-1.png";
 import kiranaGallery2 from "@/imports/kirana-gallery-2.png";
 import kiranaGallery3 from "@/imports/kirana-gallery-3.png";
@@ -39,6 +41,8 @@ export type Highlight = {
 export type Section = {
   heading: string;
   paragraphs: string[];
+  // Optional images shown full width under the paragraphs.
+  images?: (string | StaticImageData)[];
 };
 
 export type CaseStudy = {
@@ -129,6 +133,29 @@ const allCaseStudies: CaseStudy[] = [
       "Star Carsifu is a classified website platform that facilitates the sale of both new and used vehicles. Additionally, it provides access to the latest automotive news, including reviews of the most recent cars and motorcycles.",
       "The redesign focused on making car discovery effortless: a clearer path from landing on the site to finding the right vehicle, with the information buyers care about surfaced earlier in the journey.",
     ],
+    sections: [
+      {
+        heading: "Process",
+        paragraphs: [
+          "I followed a double diamond process: business requirements and user research first, then user flows and the customer journey, then design, and finally handover to the client.",
+        ],
+        images: [carsifuProcess],
+      },
+      {
+        heading: "Research",
+        paragraphs: [
+          "I reviewed competing car classifieds, including Carlist, Carsome, MyTukar and WapCar, and wrote a user interview guide covering how people find a car online, what frustrates them and what they value in a listing.",
+          "From this I created two personas. Atina is 23 and buying her first car on a tight budget. Derred is 40 and upgrading to a safe, practical family car.",
+        ],
+        images: [carsifuPersonas],
+      },
+      {
+        heading: "From research to features",
+        paragraphs: [
+          "The research shaped a prioritised feature list: filters for brand, type, location, price, transmission, colour, fuel type and mileage, a 360° view, a loan calculator, side-by-side comparison, contacting sellers on WhatsApp, saving cars for later and certified inspection reports.",
+        ],
+      },
+    ],
     highlights: [
       {
         title: "Effortless car discovery",
@@ -218,6 +245,20 @@ const allCaseStudies: CaseStudy[] = [
         heading: "The challenge",
         paragraphs: [
           "The old flow sent readers through several pages before they could pay, and the plans were hard to compare. Readers also met different prices on web and app, and bundle offers only appeared on a separate Newsstand site.",
+        ],
+      },
+      {
+        heading: "Research",
+        paragraphs: [
+          "I studied how more than 10 international publishers, including The Economist, The Washington Post, Barron's, Bloomberg and The Times, structure their plans: how many options they show, monthly versus yearly pricing, and extras such as student, group, gift and corporate plans.",
+          "Most show just two or three core plans, which shaped the simple side-by-side plan cards in the new design.",
+        ],
+      },
+      {
+        heading: "Usability testing",
+        paragraphs: [
+          "I tested the flow with 4 participants across four tasks: subscribing while logged out, subscribing while logged in, finding other plans such as ePaper and print, and buying an ePaper bundle.",
+          "Everyone completed a monthly or yearly subscription and preferred the new design. But 3 of the 4 could not find the other plans from the home page. The final design gives ePaper and print their own section on the subscription page.",
         ],
       },
     ],

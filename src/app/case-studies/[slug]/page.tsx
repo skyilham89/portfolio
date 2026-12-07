@@ -80,6 +80,16 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
             {section.paragraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
+            {section.images?.map((src, i) => (
+              <Image
+                key={i}
+                src={src}
+                alt={`${study.title}: ${section.heading} ${i + 1}`}
+                sizes="(max-width: 1100px) 100vw, 1100px"
+                className={styles.heroImage}
+                style={{ marginTop: "1.5rem" }}
+              />
+            ))}
           </section>
         ))}
 
