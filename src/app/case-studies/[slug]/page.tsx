@@ -2,8 +2,30 @@ import styles from "./case-study-detail.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { caseStudies, getCaseStudy } from "../data";
 import Gallery from "@/components/Gallery";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) {
+    return { title: "Case study not found" };
+  }
+  return {
+    title: study.title,
+    description: study.description,
+    openGraph: {
+      title: study.title,
+      description: study.description,
+      type: "article",
+    },
+  };
+}
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));

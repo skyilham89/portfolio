@@ -1,7 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./case-studies.module.css";
+import type { Metadata } from "next";
 import { caseStudies } from "./data";
+
+export const metadata: Metadata = {
+  title: "Case Studies",
+  description:
+    "UI/UX case studies by Muhamad Ilham: news and media apps, subscriptions, website redesigns, design systems and mobile games.",
+};
 
 export default function CaseStudies() {
   return (
