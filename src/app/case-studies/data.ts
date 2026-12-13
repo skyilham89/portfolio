@@ -33,6 +33,16 @@ import ekuntumCover from "@/imports/ekuntum-cover.jpg";
 import ekuntumGallery1 from "@/imports/ekuntum-gallery-1.jpg";
 import ekuntumGallery2 from "@/imports/ekuntum-gallery-2.jpg";
 import ekuntumGallery3 from "@/imports/ekuntum-gallery-3.jpg";
+import sayurCover from "@/imports/sayur-runtuh-cover.png";
+import sayurGallery1 from "@/imports/sayur-runtuh-gallery-1.png";
+import sayurGallery2 from "@/imports/sayur-runtuh-gallery-2.png";
+import sayurGallery3 from "@/imports/sayur-runtuh-gallery-3.png";
+import sayurGallery4 from "@/imports/sayur-runtuh-gallery-4.png";
+import cheeseCover from "@/imports/raining-cheese-cover.png";
+import cheeseGallery1 from "@/imports/raining-cheese-gallery-1.png";
+import cheeseGallery2 from "@/imports/raining-cheese-gallery-2.png";
+import cheeseGallery3 from "@/imports/raining-cheese-gallery-3.png";
+import cheeseGallery4 from "@/imports/raining-cheese-gallery-4.png";
 
 export type Highlight = {
   title: string;
@@ -447,6 +457,106 @@ const allCaseStudies: CaseStudy[] = [
     image: ekuntumCover,
     heroImage: ekuntumCover,
     gallery: [ekuntumGallery1, ekuntumGallery2, ekuntumGallery3],
+    behanceUrl: "",
+  },
+  {
+    slug: "its-raining-cheese-game",
+    title: "It's Raining Cheese: Anchor x Kuali Game",
+    client: "Kuali (Star Media Group) with Anchor",
+    description:
+      "A 60-second catching game in the Kuali app for Anchor's Christmas campaign, where players caught falling cheese for points and a chance to win cash vouchers.",
+    about: [
+      "It's Raining Cheese was a sponsored mini-game inside the Kuali recipe app, made with Anchor for its Christmas 2020 campaign. Players had 60 seconds to catch as much falling cheese as they could, and the highest scores won cash vouchers.",
+      "I designed the game from the concept and gameplay screens to the illustrations and in-game assets, then handed it over to the developers. It launched in the Kuali app in December 2020.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "The game had to put Anchor's products front and centre without feeling like an advert. It also needed rules anyone could understand in a few seconds, and a fair way to collect entries and rank players for the prizes.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "Rules at a glance",
+        description:
+          "One instruction card shows the scoring: a cheese wedge is 10 points, an Anchor pack is 50 points, and vouchers are a bonus.",
+      },
+      {
+        title: "Products as the gameplay",
+        description:
+          "Anchor's real cheese packs fall from the sky over a New Zealand farm scene, so the brand is part of the play rather than a banner beside it.",
+      },
+      {
+        title: "Simple controls on a timer",
+        description:
+          "Two large arrow buttons move the basket left and right while a 60-second timer and the score stay in view.",
+      },
+      {
+        title: "Email entry and a live scoreboard",
+        description:
+          "Players enter their email to take part, and a scoreboard shows the top five with masked emails to protect their privacy.",
+      },
+    ],
+    role: "Game & UI Designer",
+    duration: "December 2020 campaign",
+    tools: ["Adobe XD", "Illustrator", "Photoshop"],
+    year: "2020",
+    tags: ["Mobile Game", "Brand Campaign", "UI Design"],
+    image: cheeseCover,
+    heroImage: cheeseCover,
+    gallery: [cheeseGallery1, cheeseGallery2, cheeseGallery3, cheeseGallery4],
+    behanceUrl: "",
+  },
+  {
+    slug: "sayur-runtuh-game",
+    title: "Sayur Runtuh: Kuali Mini-Game",
+    client: "Kuali (Star Media Group)",
+    description:
+      "A colourful vegetable-catching game inside the Kuali recipe app, built to give food lovers a fun reason to open the app and come back.",
+    about: [
+      "Sayur Runtuh (\"falling vegetables\") is a casual mini-game inside Kuali, Star Media Group's recipe app. Players move a basket to catch vegetables as they fall, and the game opens from a playful button on the app's home screen.",
+      "I designed the whole game, from the concept and gameplay to the illustrations, buttons and screens, and handed it over to the developers for launch in the Kuali app.",
+    ],
+    sections: [
+      {
+        heading: "The challenge",
+        paragraphs: [
+          "Kuali is a place to find recipes, so the game had to feel like part of that world and be quick to pick up between browsing recipes. It needed to work with one thumb on a phone, with no tutorial needed.",
+        ],
+      },
+    ],
+    highlights: [
+      {
+        title: "A world built from ingredients",
+        description:
+          "Broccoli, cabbage, pak choy, carrots, tomatoes, brinjal and chillies, drawn in a bright, friendly style that matches the recipes around it.",
+      },
+      {
+        title: "Easy one-thumb controls",
+        description:
+          "Big left and right buttons move the basket, with the score and three lives always visible at the top.",
+      },
+      {
+        title: "Special items",
+        description:
+          "Special items like a flaming chilli and a bursting broccoli change the pace of each round.",
+      },
+      {
+        title: "A doorway from the app",
+        description:
+          "A Sayur Runtuh basket button floats on the Kuali home screen, so the game is one tap away from the recipes.",
+      },
+    ],
+    role: "Game & UI Designer",
+    duration: "Kuali app feature",
+    tools: ["Adobe XD", "Illustrator"],
+    year: "2020",
+    tags: ["Mobile Game", "Illustration", "UI Design"],
+    image: sayurCover,
+    heroImage: sayurCover,
+    gallery: [sayurGallery1, sayurGallery2, sayurGallery3, sayurGallery4],
     behanceUrl: "",
   },
 ];
