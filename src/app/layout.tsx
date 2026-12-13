@@ -11,8 +11,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "UI/UX Designer Portfolio",
-  description: "Minimalist portfolio showcasing design projects and case studies.",
+  metadataBase: new URL("https://skyilham89.github.io/portfolio/"),
+  title: {
+    default: "Muhamad Ilham | Senior UI/UX & Product Designer",
+    template: "%s | Muhamad Ilham",
+  },
+  description:
+    "Portfolio of Muhamad Ilham, a Kuala Lumpur-based Senior UI/UX and Product Designer: case studies and designs for web and mobile products, design systems and games.",
+  openGraph: {
+    type: "website",
+    siteName: "Muhamad Ilham | UI/UX Designer",
+  },
 };
 
 export default function RootLayout({

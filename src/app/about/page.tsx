@@ -1,6 +1,13 @@
 import styles from "./about.module.css";
 import Image from "next/image";
 import profileImg from "@/imports/profile.jpg";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "About Muhamad Ilham, a Senior UI/UX and Product Designer at Star Media Group with 12+ years of web and mobile design experience.",
+};
 
 export default function About() {
   const skills = [

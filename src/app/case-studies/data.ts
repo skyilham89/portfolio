@@ -130,7 +130,7 @@ const allCaseStudies: CaseStudy[] = [
     role: "UI/UX Designer",
     duration: "14 Weeks",
     tools: ["Adobe XD", "Illustrator", "Photoshop"],
-    year: "2021",
+    year: "2022",
     tags: ["Mobile App", "Product Design", "UI/UX"],
     image: kiranaCover,
     heroImage: kiranaCover,
