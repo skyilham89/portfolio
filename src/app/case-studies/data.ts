@@ -15,6 +15,7 @@ import carsifuProcess from "@/imports/carsifu-process.jpg";
 import kiranaGallery1 from "@/imports/kirana-gallery-1.png";
 import kiranaGallery2 from "@/imports/kirana-gallery-2.png";
 import kiranaGallery3 from "@/imports/kirana-gallery-3.png";
+import kiranaGallery4 from "@/imports/kirana-gallery-4.png";
 import subscriptionCover from "@/imports/subscription-cover.jpg";
 import subscriptionGallery1 from "@/imports/subscription-gallery-1.jpg";
 import subscriptionGallery2 from "@/imports/subscription-gallery-2.jpg";
@@ -123,7 +124,7 @@ const allCaseStudies: CaseStudy[] = [
     tags: ["Mobile App", "Product Design", "UI/UX"],
     image: kiranaCover,
     heroImage: kiranaCover,
-    gallery: [kiranaGallery1, kiranaGallery2, kiranaGallery3],
+    gallery: [kiranaGallery1, kiranaGallery2, kiranaGallery3, kiranaGallery4],
     behanceUrl: "",
   },
   {
