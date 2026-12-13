@@ -70,6 +70,9 @@ export type CaseStudy = {
   gallery: (string | StaticImageData)[];
   // Leave as "" when there is no Behance post; the link is then hidden.
   behanceUrl: string;
+  // Set to true to take this study off the site (list, home page and its own
+  // page) without deleting it. Set back to false to show it again.
+  hidden?: boolean;
 };
 
 const allCaseStudies: CaseStudy[] = [
@@ -346,6 +349,7 @@ const allCaseStudies: CaseStudy[] = [
   },
   {
     slug: "starproperty-website-redesign",
+    hidden: true,
     title: "StarProperty Website Redesign (in progress)",
     client: "StarProperty (Star Media Group)",
     description:
@@ -447,7 +451,8 @@ const allCaseStudies: CaseStudy[] = [
 ];
 
 // Newest first. Studies from the same year keep the order they are listed in.
-export const caseStudies: CaseStudy[] = [...allCaseStudies].sort(
+// Hidden studies are left out everywhere.
+export const caseStudies: CaseStudy[] = allCaseStudies.filter((study) => !study.hidden).sort(
   (a, b) => Number(b.year) - Number(a.year)
 );
 
