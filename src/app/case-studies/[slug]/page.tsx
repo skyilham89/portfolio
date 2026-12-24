@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { caseStudies, getCaseStudy } from "../data";
 import CoverTransition from "@/components/CoverTransition";
 import Gallery from "@/components/Gallery";
+import { StudyStory, StudySummary } from "@/components/StudyStory";
 
 export async function generateMetadata({
   params,
@@ -84,6 +85,8 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
         </div>
       </div>
 
+      {study.summary && <StudySummary summary={study.summary} />}
+
       {/* Hero image — add `heroImage` in data.ts to replace this placeholder */}
       <div className={`container ${styles.heroWrap}`}>
         {study.heroImage ? (
@@ -105,73 +108,77 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
         )}
       </div>
 
-      <div className={`container ${styles.content}`}>
-        <section className={styles.section}>
-          <h2>Overview</h2>
-          {study.about.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
-        </section>
-
-        {study.sections?.map((section) => (
-          <section key={section.heading} className={`reveal ${styles.section}`}>
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map((paragraph, i) => (
+      {study.decisions ? (
+        <StudyStory study={study} decisions={study.decisions} />
+      ) : (
+        <div className={`container ${styles.content}`}>
+          <section className={styles.section}>
+            <h2>Overview</h2>
+            {study.about.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
-            {section.images?.map((src, i) => (
-              <Image
-                key={i}
-                src={src}
-                alt={section.imageAlts?.[i] ?? `${study.title}: ${section.heading} ${i + 1}`}
-                sizes="(max-width: 1100px) 100vw, 1100px"
-                className={styles.heroImage}
-                style={{ marginTop: "1.5rem" }}
-              />
-            ))}
           </section>
-        ))}
 
-        <section className={styles.section}>
-          <h2>Key Highlights</h2>
-          <div className={styles.highlights}>
-            {study.highlights.map((h) => (
-              <div key={h.title} className={`reveal ${styles.highlight}`}>
-                <h3>{h.title}</h3>
-                <p>{h.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+          {study.sections?.map((section) => (
+            <section key={section.heading} className={`reveal ${styles.section}`}>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+              {section.images?.map((src, i) => (
+                <Image
+                  key={i}
+                  src={src}
+                  alt={section.imageAlts?.[i] ?? `${study.title}: ${section.heading} ${i + 1}`}
+                  sizes="(max-width: 1100px) 100vw, 1100px"
+                  className={styles.heroImage}
+                  style={{ marginTop: "1.5rem" }}
+                />
+              ))}
+            </section>
+          ))}
 
-        <section className={styles.section}>
-          <h2>Tools</h2>
-          <div className={styles.tools}>
-            {study.tools.map((tool) => (
-              <span key={tool} className={styles.tool}>{tool}</span>
-            ))}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2>Gallery</h2>
-          <Gallery images={study.gallery} title={study.title} />
-        </section>
-
-        {study.behanceUrl && (
           <section className={styles.section}>
-            <a
-              href={study.behanceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.behanceLink}
-            >
-              View the full case study on Behance &rarr;
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <h2>Key Highlights</h2>
+            <div className={styles.highlights}>
+              {study.highlights.map((h) => (
+                <div key={h.title} className={`reveal ${styles.highlight}`}>
+                  <h3>{h.title}</h3>
+                  <p>{h.description}</p>
+                </div>
+              ))}
+            </div>
           </section>
-        )}
-      </div>
+
+          <section className={styles.section}>
+            <h2>Tools</h2>
+            <div className={styles.tools}>
+              {study.tools.map((tool) => (
+                <span key={tool} className={styles.tool}>{tool}</span>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.section}>
+            <h2>Gallery</h2>
+            <Gallery images={study.gallery} title={study.title} />
+          </section>
+
+          {study.behanceUrl && (
+            <section className={styles.section}>
+              <a
+                href={study.behanceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.behanceLink}
+              >
+                View the full case study on Behance &rarr;
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </section>
+          )}
+        </div>
+      )}
 
       <nav aria-label="Next case study" className="container">
         <Link

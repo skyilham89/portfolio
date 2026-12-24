@@ -8,9 +8,12 @@ import styles from "./Gallery.module.css";
 type Props = {
   images: (string | StaticImageData)[];
   title: string;
+  // Optional name for each image, in the same order.
+  labels?: string[];
 };
 
-export default function Gallery({ images, title }: Props) {
+export default function Gallery({ images, title, labels }: Props) {
+  const nameOf = (i: number) => labels?.[i] ?? `${title}, image ${i + 1}`;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   if (images.length === 0) {
@@ -40,7 +43,7 @@ export default function Gallery({ images, title }: Props) {
             >
               <Image
                 src={src}
-                alt={`View ${title}, image ${i + 1}`}
+                alt={`View ${nameOf(i)}`}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                 className={styles.thumbImage}
@@ -58,7 +61,7 @@ export default function Gallery({ images, title }: Props) {
 
       {lightboxIndex !== null && (
         <Lightbox
-          items={images.map((src, i) => ({ src, title: `${title}, image ${i + 1}` }))}
+          items={images.map((src, i) => ({ src, title: nameOf(i) }))}
           index={lightboxIndex}
           onIndexChange={setLightboxIndex}
           onClose={() => setLightboxIndex(null)}
