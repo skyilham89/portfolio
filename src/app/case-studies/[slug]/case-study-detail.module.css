@@ -189,6 +189,7 @@
 
 .behanceLink:hover {
   background: var(--lime);
+  color: var(--on-lime);
 }
 
 .section {

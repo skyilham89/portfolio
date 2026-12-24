@@ -11,13 +11,15 @@ export default function Home() {
     <>
       <Hero caseStudyCount={caseStudies.length} />
       <Work
-        projects={caseStudies.map(({ slug, title, client, year, tags, image }) => ({
+        projects={caseStudies.map(({ slug, title, client, role, year, tags, image, featured }) => ({
           slug,
           title,
           client,
+          role,
           year,
           tags,
           image,
+          featured,
         }))}
       />
       <Designs />

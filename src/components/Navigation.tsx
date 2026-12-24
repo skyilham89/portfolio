@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // `section` is the matching section on the home page, used to highlight the
 // link while scrolling. `path` marks links that have their own page.
@@ -113,8 +114,10 @@ export default function Navigation() {
               href={link.href}
               section={link.section}
               aria-current={isActive(link) ? "true" : undefined}
-              className={`relative rounded-full px-4 py-2 text-[15px] transition-colors hover:text-foreground ${
-                isActive(link) ? "text-foreground" : "text-muted-foreground"
+              className={`relative rounded-full px-4 py-2 text-[15px] transition-colors ${
+                isActive(link)
+                  ? "text-on-accent"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {isActive(link) && (
@@ -129,23 +132,26 @@ export default function Navigation() {
           ))}
         </nav>
 
-        <NavLink
-          href="/#contact"
-          section="contact"
-          className="hidden rounded-full bg-foreground px-5 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5 lg:block"
-        >
-          Let&apos;s talk
-        </NavLink>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="flex size-11 items-center justify-center rounded-full border border-border bg-card lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <NavLink
+            href="/#contact"
+            section="contact"
+            className="hidden rounded-full bg-foreground px-5 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5 lg:block"
+          >
+            Let&apos;s talk
+          </NavLink>
+  
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex size-11 items-center justify-center rounded-full border border-border bg-card lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

@@ -153,6 +153,7 @@
 
 .card:hover .readMore {
   background: var(--lime);
+  color: var(--on-lime);
 }
 
 @media (max-width: 992px) {

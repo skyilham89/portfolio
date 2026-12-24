@@ -19,13 +19,13 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="border-t border-border bg-foreground text-background">
+    <footer className="border-t border-border bg-ink text-paper">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10">
         <p className="font-display text-[clamp(3.5rem,12vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.03em]">
           Ilham<span className="text-accent">.</span>
         </p>
-        <div className="flex flex-col gap-1 font-mono text-[14px] text-background/80 md:text-right">
-          <div className="mb-3 flex flex-wrap gap-x-6 font-sans text-[15px] text-background md:justify-end">
+        <div className="flex flex-col gap-1 font-mono text-[14px] text-paper/80 md:text-right">
+          <div className="mb-3 flex flex-wrap gap-x-6 font-sans text-[15px] text-paper md:justify-end">
             {[{ label: "Email", href: `mailto:${EMAIL}` }, ...SOCIALS].map((link) => (
               <a
                 key={link.label}
