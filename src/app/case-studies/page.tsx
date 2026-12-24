@@ -23,7 +23,7 @@ export default function CaseStudies() {
           <div
             key={study.slug}
             className={`${styles.card} slide-up`}
-            style={{ animationDelay: `${index * 0.1 + 0.2}s` }}
+            style={{ animationDelay: `${Math.min(index, 1) * 0.1 + 0.1}s` }}
           >
             <div className={styles.imageCol}>
               {study.image ? (
@@ -50,11 +50,15 @@ export default function CaseStudies() {
                    ))}
                  </div>
                </div>
-               <h2>{study.title}</h2>
+               <h2>
+                 <Link href={`/case-studies/${study.slug}`} className={styles.cardLink}>
+                   {study.title}
+                 </Link>
+               </h2>
                <p>{study.description}</p>
-               <Link href={`/case-studies/${study.slug}`} className={styles.readMore}>
-                 Read Case Study &rarr;
-               </Link>
+               <span className={styles.readMore} aria-hidden="true">
+                 Read case study &rarr;
+               </span>
             </div>
           </div>
         ))}

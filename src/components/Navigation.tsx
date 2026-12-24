@@ -1,43 +1,162 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./Navigation.module.css";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
 
-const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "Designs", path: "/designs" },
-  { name: "Case Studies", path: "/case-studies" },
-  { name: "About", path: "/about" },
+// `section` is the matching section on the home page, used to highlight the
+// link while scrolling. `path` marks links that have their own page.
+const LINKS = [
+  { label: "Work", href: "/case-studies", path: "/case-studies", section: "work" },
+  { label: "Designs", href: "/designs", path: "/designs", section: "designs" },
+  { label: "About", href: "/about", path: "/about", section: "about" },
+  { label: "Process", href: "/#process", section: "process" },
+  { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
 export default function Navigation() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+
+      let current = "";
+      for (const link of LINKS) {
+        const el = link.section && document.getElementById(link.section);
+        if (el && el.getBoundingClientRect().top <= 112) {
+          current = link.section!;
+        }
+      }
+      // The last section can be too short to reach the top of the screen.
+      const last = LINKS[LINKS.length - 1].section!;
+      if (
+        document.getElementById(last) &&
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      ) {
+        current = last;
+      }
+      setSection(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  // On the home page, links scroll to the matching section. Elsewhere they
+  // open the full page.
+  const hrefFor = (link: (typeof LINKS)[number]) =>
+    pathname === "/" && link.section ? `/#${link.section}` : link.href;
+
+  const isActive = (link: (typeof LINKS)[number]) =>
+    pathname === "/"
+      ? !!link.section && link.section === section
+      : !!link.path && pathname.startsWith(link.path);
 
   return (
-    <header className={`${styles.header} glass`}>
-      <div className={`container ${styles.navContainer}`}>
-        <Link href="/" className={styles.logo}>
-          ILHAM<span className={styles.logoDot}>.</span>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled ? "py-3" : "py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className={`flex min-h-11 items-center gap-2 rounded-full px-4 transition-all duration-500 ${
+            scrolled ? "bg-foreground text-background" : "-ml-4 text-foreground"
+          }`}
+        >
+          <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
+          <span className="font-mono text-[13px] tracking-tight">muhamad_ilham</span>
         </Link>
-        <nav className={styles.nav}>
-          <ul className={styles.navList}>
-            {navLinks.map((link) => {
-              const isActive = pathname === link.path || (link.path !== "/" && pathname.startsWith(link.path));
-              return (
-                <li key={link.name}>
-                  <Link
-                    href={link.path}
-                    className={`${styles.navLink} ${isActive ? styles.active : ""}`}
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+
+        <nav
+          aria-label="Main"
+          className={`hidden items-center gap-1 rounded-full border border-border px-2 py-1.5 backdrop-blur-md transition-colors md:flex ${
+            scrolled ? "bg-card/90" : "bg-card/40"
+          }`}
+        >
+          {LINKS.map((link) => (
+            <Link
+              key={link.label}
+              href={hrefFor(link)}
+              aria-current={isActive(link) ? "true" : undefined}
+              className={`relative rounded-full px-4 py-2 text-[14px] transition-colors hover:text-foreground ${
+                isActive(link) ? "text-foreground" : "text-muted-foreground"
+              }`}
+            >
+              {isActive(link) && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="relative">{link.label}</span>
+            </Link>
+          ))}
         </nav>
+
+        <Link
+          href="/#contact"
+          className="hidden rounded-full bg-foreground px-5 py-3 text-[14px] text-background transition-transform hover:-translate-y-0.5 md:block"
+        >
+          Let&apos;s talk
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-card md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Main"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="mx-5 mt-3 overflow-hidden rounded-2xl border border-border bg-card p-3 md:hidden"
+          >
+            {LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={hrefFor(link)}
+              aria-current={isActive(link) ? "true" : undefined}
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-4 py-3 font-display text-[18px] transition-colors hover:bg-secondary"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

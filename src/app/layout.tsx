@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, JetBrains_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import InteractiveBackground from "@/components/InteractiveBackground";
+import MotionProvider from "@/components/MotionProvider";
+import ScrollProgress from "@/components/ScrollProgress";
 
-const inter = Inter({
-  variable: "--font-inter",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
 });
 
@@ -30,12 +43,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <body className={inter.className} suppressHydrationWarning>
-        <InteractiveBackground />
-        <Navigation />
-        <main>{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>
+        <MotionProvider>
+          <a
+            href="#main"
+            className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-foreground px-5 py-3 text-[15px] text-background focus:translate-y-0"
+          >
+            Skip to content
+          </a>
+          <ScrollProgress />
+          <Navigation />
+          <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

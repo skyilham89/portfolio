@@ -1,30 +1,49 @@
-import styles from "./Footer.module.css";
-import Link from "next/link";
+"use client";
+
+import { useEffect, useState } from "react";
+import { EMAIL, SOCIALS } from "@/lib/contact";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Kuala_Lumpur",
+    });
+    const tick = () => setTime(format.format(new Date()));
+    tick();
+    const id = setInterval(tick, 1000 * 30);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <footer className={styles.footer}>
-      <div className={`container ${styles.footerContainer}`}>
-        <div className={styles.left}>
-          <h3>Let's create something together.</h3>
-          <p>Available for freelance opportunities.</p>
-          <a href="mailto:m.ilhamtamam@gmail.com" className={styles.email}>
-            m.ilhamtamam@gmail.com
-          </a>
-        </div>
-        <div className={styles.right}>
-          <div className={styles.links}>
-            <h4>Socials</h4>
-            <Link href="https://dribbble.com/Eam" target="_blank" rel="noopener noreferrer">Dribbble</Link>
-            <Link href="https://www.behance.net/ilham89" target="_blank" rel="noopener noreferrer">Behance</Link>
-            <Link href="https://www.linkedin.com/in/ilhamtamam/" target="_blank" rel="noopener noreferrer">LinkedIn</Link>
+    <footer className="border-t border-border bg-foreground text-background">
+      <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10">
+        <p className="font-display text-[clamp(3.5rem,12vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.03em]">
+          Ilham<span className="text-accent">.</span>
+        </p>
+        <div className="flex flex-col gap-1 font-mono text-[13px] text-background/60 md:text-right">
+          <div className="mb-3 flex flex-wrap gap-x-6 font-sans text-[15px] text-background md:justify-end">
+            {[{ label: "Email", href: `mailto:${EMAIL}` }, ...SOCIALS].map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                {...(link.href.startsWith("http") && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+                className="flex min-h-11 items-center underline-offset-4 hover:underline"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
+          <span>Jenjarom, Selangor{time && ` — ${time} local`}</span>
+          <span>Designed & built with intent</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Muhamad Ilham</span>
         </div>
-      </div>
-      <div className={`container ${styles.bottom}`}>
-        <p>&copy; {currentYear} Ilham Tamam. All rights reserved.</p>
       </div>
     </footer>
   );

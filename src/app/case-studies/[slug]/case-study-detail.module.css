@@ -9,9 +9,11 @@
 }
 
 .backLink {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-secondary);
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
   font-weight: 500;
   transition: color var(--transition-fast);
 }
@@ -46,7 +48,9 @@
 }
 
 .metaItem strong {
-  font-size: 0.9rem;
+  font-family: var(--ff-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -65,7 +69,7 @@
 
 /* Hero image / placeholder */
 .heroWrap {
-  margin-bottom: var(--space-xl);
+  margin-bottom: 5rem;
 }
 
 .heroImage {
@@ -96,7 +100,7 @@
 }
 
 .imgPlaceholder small {
-  font-family: monospace;
+  font-family: var(--ff-mono);
   font-size: 0.8rem;
   color: var(--text-tertiary);
   opacity: 0.7;
@@ -174,26 +178,26 @@
 }
 
 .behanceLink {
+  line-height: 44px;
   display: inline-block;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-primary);
   padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--text-primary);
   transition: all var(--transition-fast);
 }
 
 .behanceLink:hover {
-  color: var(--accent-hover);
-  border-bottom-color: var(--accent-hover);
+  background: var(--lime);
 }
 
 .section {
-  margin-bottom: var(--space-xl);
+  margin-bottom: 5rem;
 }
 
 .section h2 {
   font-size: 2rem;
-  margin-bottom: var(--space-sm);
+  margin-bottom: 1.5rem;
 }
 
 .section p {
@@ -202,10 +206,19 @@
   line-height: 1.7;
 }
 
+.section p + p {
+  margin-top: 1em;
+}
+
 @media (max-width: 768px) {
   .meta {
-    flex-direction: column;
-    gap: var(--space-sm);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
   }
 
   .highlights,
