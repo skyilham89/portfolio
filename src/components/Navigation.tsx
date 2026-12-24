@@ -98,12 +98,12 @@ export default function Navigation() {
           }`}
         >
           <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
-          <span className="font-mono text-[13px] tracking-tight">muhamad_ilham</span>
+          <span className="font-mono text-[14px]">muhamad_ilham</span>
         </Link>
 
         <nav
           aria-label="Main"
-          className={`hidden items-center gap-1 rounded-full border border-border px-2 py-1.5 backdrop-blur-md transition-colors md:flex ${
+          className={`hidden items-center gap-1 rounded-full border border-border px-2 py-1.5 backdrop-blur-md transition-colors lg:flex ${
             scrolled ? "bg-card/90" : "bg-card/40"
           }`}
         >
@@ -113,7 +113,7 @@ export default function Navigation() {
               href={link.href}
               section={link.section}
               aria-current={isActive(link) ? "true" : undefined}
-              className={`relative rounded-full px-4 py-2 text-[14px] transition-colors hover:text-foreground ${
+              className={`relative rounded-full px-4 py-2 text-[15px] transition-colors hover:text-foreground ${
                 isActive(link) ? "text-foreground" : "text-muted-foreground"
               }`}
             >
@@ -132,7 +132,7 @@ export default function Navigation() {
         <NavLink
           href="/#contact"
           section="contact"
-          className="hidden rounded-full bg-foreground px-5 py-3 text-[14px] text-background transition-transform hover:-translate-y-0.5 md:block"
+          className="hidden rounded-full bg-foreground px-5 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5 lg:block"
         >
           Let&apos;s talk
         </NavLink>
@@ -140,7 +140,7 @@ export default function Navigation() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="flex size-11 items-center justify-center rounded-full border border-border bg-card md:hidden"
+          className="flex size-11 items-center justify-center rounded-full border border-border bg-card lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -155,7 +155,7 @@ export default function Navigation() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="mx-5 mt-3 overflow-hidden rounded-2xl border border-border bg-card p-3 md:hidden"
+            className="mx-5 mt-3 overflow-hidden rounded-2xl border border-border bg-card p-3 lg:hidden"
           >
             {LINKS.map((link) => (
               <NavLink

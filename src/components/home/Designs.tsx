@@ -7,11 +7,11 @@ export default function Designs() {
   return (
     <section id="designs" className="scroll-mt-16 border-t border-border py-24 md:py-36">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
-        <span className="font-mono text-[13px] tracking-tight text-muted-foreground">
+        <span className="font-mono text-[14px] text-muted-foreground">
           002 — Designs
         </span>
         <h2 className="mb-12 mt-3 max-w-xl text-[44px] leading-[1.02] md:text-[64px]">
-          Concepts and <em className="font-light">explorations.</em>
+          Concepts and <em className="font-normal">explorations.</em>
         </h2>
 
         <DesignGallery designs={featuredDesigns} />

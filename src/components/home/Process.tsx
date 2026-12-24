@@ -56,7 +56,7 @@ export default function Process() {
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <span
-          className="font-mono text-[13px] tracking-tight text-background/60"
+          className="font-mono text-[14px] text-background/80"
         >
           004 — How I work
         </span>
@@ -68,8 +68,8 @@ export default function Process() {
               style={{ fontWeight: 500 }}
             >
               A process built to{" "}
-              <span style={{ fontStyle: "italic", fontWeight: 300 }}>
-                de-risk
+              <span style={{ fontStyle: "italic", fontWeight: 400 }}>
+                <span className="whitespace-nowrap">de-risk</span>
               </span>{" "}
               the unknown.
             </h2>
@@ -95,7 +95,7 @@ export default function Process() {
                       {s.title}
                     </span>
                     <motion.span animate={{ rotate: open === i ? 45 : 0 }}>
-                      <Plus className="text-background/60" />
+                      <Plus className="text-background/80" />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -107,7 +107,7 @@ export default function Process() {
                         transition={{ duration: 0.35 }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-lg pb-7 pl-10 text-[17px] leading-relaxed text-background/70">
+                        <p className="max-w-lg pb-7 pl-10 text-[18px] leading-relaxed text-background/80">
                           {s.body}
                         </p>
                       </motion.div>
@@ -120,7 +120,7 @@ export default function Process() {
 
           <div className="col-span-12 min-w-0 lg:col-span-5 lg:pl-6">
             <p
-              className="font-mono text-[12px] uppercase tracking-wide text-background/60"
+              className="font-mono text-[14px] uppercase tracking-wide text-background/80"
             >
               Capabilities
             </p>
@@ -132,7 +132,7 @@ export default function Process() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-background/20 px-3 py-1 text-[14px] text-background/75"
+                        className="rounded-full border border-background/20 px-3 py-1 text-[15px] text-background/80"
                       >
                         {item}
                       </li>

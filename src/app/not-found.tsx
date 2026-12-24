@@ -8,11 +8,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[80vh] max-w-[1320px] flex-col items-start justify-center px-5 py-32 md:px-10">
-      <p className="font-mono text-[13px] text-muted-foreground">404</p>
+      <p className="font-mono text-[14px] text-muted-foreground">404</p>
       <h1 className="mt-4">
-        This page <em className="font-light">wandered off.</em>
+        This page <em className="font-normal">wandered off.</em>
       </h1>
-      <p className="mt-6 max-w-md text-[17px] text-muted-foreground">
+      <p className="mt-6 max-w-md text-[18px] text-body">
         The link may be old or mistyped. These will get you back on track.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
