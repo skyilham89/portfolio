@@ -1,6 +1,7 @@
 import styles from "./case-study-detail.module.css";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy } from "../data";
@@ -38,6 +39,9 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
   if (!study) {
     notFound();
   }
+
+  const position = caseStudies.indexOf(study);
+  const next = caseStudies[(position + 1) % caseStudies.length];
 
   return (
     <article className={styles.detailPage}>
@@ -78,6 +82,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
             alt={`${study.title} hero`}
             sizes="(max-width: 1100px) 100vw, 1100px"
             className={styles.heroImage}
+            preload
           />
         ) : (
           <div className={`${styles.imgPlaceholder} ${styles.heroPlaceholder}`}>
@@ -154,6 +159,32 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
           </section>
         )}
       </div>
+
+      <nav aria-label="Next case study" className="container">
+        <Link
+          href={`/case-studies/${next.slug}`}
+          className="group grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2"
+        >
+          <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
+            <span className="font-mono text-[13px] text-muted-foreground">Next case study</span>
+            <span className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.02em]">
+              {next.title}
+            </span>
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
+          </div>
+          <div className="relative order-first aspect-[16/9] overflow-hidden bg-secondary md:order-last">
+            {next.image && (
+              <Image
+                src={next.image}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 660px"
+                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              />
+            )}
+          </div>
+        </Link>
+      </nav>
     </article>
   );
 }
