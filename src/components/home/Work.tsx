@@ -41,7 +41,7 @@ function FeaturedCard({ project: p, wide }: { project: Project; wide: boolean })
               alt=""
               fill
               sizes={wide ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 640px"}
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-400 group-hover:scale-[1.03]"
             />
           )}
         </div>
@@ -94,7 +94,7 @@ function ProjectRow({ project: p, heading: Heading }: { project: Project; headin
                 alt=""
                 fill
                 sizes="144px"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover transition-transform duration-400 group-hover:scale-105"
               />
             )}
           </div>
