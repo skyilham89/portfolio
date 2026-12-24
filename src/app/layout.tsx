@@ -34,7 +34,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Muhamad Ilham | UI/UX Designer",
+    images: [
+      {
+        url: "/og/home.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Muhamad Ilham, senior UI/UX designer. Designing interfaces people actually feel.",
+      },
+    ],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before the first paint: uses the visitor's saved choice, or follows

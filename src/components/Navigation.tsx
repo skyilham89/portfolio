@@ -39,6 +39,9 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState("");
+  const [hidden, setHidden] = useState(false);
+  // True while a menu link is scrolling the page, so the header stays put.
+  const following = useRef(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -71,6 +74,39 @@ export default function Navigation() {
     };
   }, [pathname]);
 
+  // Slides the header away while scrolling down and brings it back on the way up.
+  useEffect(() => {
+    let last = window.scrollY;
+    let timer = 0;
+    const hasScrollEnd = "onscrollend" in window;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (following.current) {
+        last = y;
+        if (!hasScrollEnd) {
+          clearTimeout(timer);
+          timer = window.setTimeout(release, 400);
+        }
+        return;
+      }
+      // Ignore tiny movements, such as a finger resting on the screen.
+      if (Math.abs(y - last) < 8) return;
+      setHidden(y > last && y > 160);
+      last = y;
+    };
+    const release = () => {
+      following.current = false;
+      last = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", release);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", release);
+    };
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -90,15 +126,23 @@ export default function Navigation() {
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      onClick={(e) => {
+        if (!(e.target as Element).closest('a[href^="#"]')) return;
+        following.current = true;
+        setHidden(false);
+      }}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled ? "py-3" : "py-5"
+      } ${
+        // Keyboard users always see the header while they are in it.
+        hidden && !open ? "-translate-y-full has-[:focus-visible]:translate-y-0" : ""
       }`}
     >
       <div className="mx-auto flex max-w-[1320px] items-center justify-between px-5 md:px-10">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className={`flex min-h-11 items-center gap-2 rounded-full px-4 transition-all duration-500 ${
+          className={`flex min-h-11 items-center gap-2 rounded-full px-4 transition-all duration-300 ${
             scrolled ? "bg-foreground text-background" : "-ml-4 text-foreground"
           }`}
         >

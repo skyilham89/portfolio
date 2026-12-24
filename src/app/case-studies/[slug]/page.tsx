@@ -25,6 +25,15 @@ export async function generateMetadata({
       title: study.title,
       description: study.description,
       type: "article",
+      // Made from the study's title and cover. Add one to public/og for each new study.
+      images: [
+        {
+          url: `/og/${study.slug}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: `${study.title}, a case study by Muhamad Ilham`,
+        },
+      ],
     },
   };
 }
@@ -184,7 +193,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
                   alt=""
                   fill
                   sizes="(max-width: 768px) 100vw, 660px"
-                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-400 group-hover:scale-105"
                 />
               )}
             </div>
