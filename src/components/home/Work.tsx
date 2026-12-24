@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import CoverTransition from "@/components/CoverTransition";
 import type { CaseStudy } from "@/app/case-studies/data";
 
 type Project = Pick<
@@ -24,25 +25,27 @@ function FeaturedCard({ project: p, wide }: { project: Project; wide: boolean })
   return (
     <Link
       href={`/case-studies/${p.slug}`}
-      className={`fade-in group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/40 ${
+      className={`reveal group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/40 ${
         wide ? "md:col-span-2 lg:grid lg:grid-cols-12" : ""
       }`}
     >
-      <div
-        className={`relative aspect-[16/10] overflow-hidden bg-secondary ${
-          wide ? "lg:col-span-7 lg:aspect-auto lg:min-h-[460px]" : ""
-        }`}
-      >
-        {p.image && (
-          <Image
-            src={p.image}
-            alt=""
-            fill
-            sizes={wide ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 640px"}
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          />
-        )}
-      </div>
+      <CoverTransition slug={p.slug}>
+        <div
+          className={`relative aspect-[16/10] overflow-hidden bg-secondary ${
+            wide ? "lg:col-span-7 lg:aspect-auto lg:min-h-[460px]" : ""
+          }`}
+        >
+          {p.image && (
+            <Image
+              src={p.image}
+              alt=""
+              fill
+              sizes={wide ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 640px"}
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          )}
+        </div>
+      </CoverTransition>
 
       <div
         className={`flex flex-1 flex-col p-6 md:p-8 ${wide ? "lg:col-span-5 lg:p-10" : ""}`}
@@ -76,28 +79,30 @@ function FeaturedCard({ project: p, wide }: { project: Project; wide: boolean })
   );
 }
 
-function ProjectRow({ project: p }: { project: Project }) {
+function ProjectRow({ project: p, heading: Heading }: { project: Project; heading: "h3" | "h4" }) {
   return (
-    <li className="border-t border-border last:border-b">
+    <li className="reveal border-t border-border last:border-b">
       <Link
         href={`/case-studies/${p.slug}`}
         className="group flex items-center gap-4 py-5 md:gap-8"
       >
-        <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-secondary md:w-36">
-          {p.image && (
-            <Image
-              src={p.image}
-              alt=""
-              fill
-              sizes="144px"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          )}
-        </div>
+        <CoverTransition slug={p.slug}>
+          <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-secondary md:w-36">
+            {p.image && (
+              <Image
+                src={p.image}
+                alt=""
+                fill
+                sizes="144px"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            )}
+          </div>
+        </CoverTransition>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[20px] underline-offset-4 group-hover:underline md:text-[24px]">
+          <Heading className="text-[20px] underline-offset-4 group-hover:underline md:text-[24px]">
             {p.title}
-          </h3>
+          </Heading>
           <p className="mt-1 text-[15px] text-muted-foreground">{p.tags.join(" · ")}</p>
         </div>
         <span className="hidden font-mono text-[14px] text-muted-foreground sm:block">
@@ -120,7 +125,7 @@ export default function Work({ projects }: { projects: Project[] }) {
   const others = shown.filter((p) => !p.featured);
 
   return (
-    <section id="work" className="scroll-mt-16 py-24 md:py-36">
+    <section id="work" className="py-24 md:py-36">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -176,7 +181,7 @@ export default function Work({ projects }: { projects: Project[] }) {
             )}
             <ul>
               {others.map((p) => (
-                <ProjectRow key={p.slug} project={p} />
+                <ProjectRow key={p.slug} project={p} heading={featured.length > 0 ? "h4" : "h3"} />
               ))}
             </ul>
           </div>

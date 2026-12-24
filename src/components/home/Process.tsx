@@ -52,7 +52,7 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="scroll-mt-24 bg-ink py-24 text-paper md:py-36"
+      className="bg-ink py-24 text-paper md:py-36"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <span
@@ -74,33 +74,40 @@ export default function Process() {
               the unknown.
             </h2>
 
-            <div className="mt-10 divide-y divide-background/15 border-y border-paper/15">
+            <div className="mt-10 divide-y divide-paper/15 border-y border-paper/15">
               {STEPS.map((s, i) => (
                 <div key={s.no}>
-                  <button
-                    type="button"
-                    aria-expanded={open === i}
-                    onClick={() => setOpen(open === i ? -1 : i)}
-                    className="flex w-full items-center gap-5 py-6 text-left"
-                  >
-                    <span
-                      className="font-mono text-[14px] text-accent"
+                  <h3>
+                    <button
+                      type="button"
+                      id={`step-${s.no}`}
+                      aria-expanded={open === i}
+                      aria-controls={open === i ? `step-${s.no}-text` : undefined}
+                      onClick={() => setOpen(open === i ? -1 : i)}
+                      className="flex w-full items-center gap-5 py-6 text-left"
                     >
-                      {s.no}
-                    </span>
-                    <span
-                      className="flex-1 text-[26px] tracking-tight md:text-[32px]"
-                      style={{ fontFamily: "var(--ff-display)", fontWeight: 500 }}
-                    >
-                      {s.title}
-                    </span>
-                    <motion.span animate={{ rotate: open === i ? 45 : 0 }}>
-                      <Plus className="text-paper/80" />
-                    </motion.span>
-                  </button>
+                      <span
+                        className="font-mono text-[14px] text-accent"
+                      >
+                        {s.no}
+                      </span>
+                      <span
+                        className="flex-1 text-[26px] tracking-tight md:text-[32px]"
+                        style={{ fontFamily: "var(--ff-display)", fontWeight: 500 }}
+                      >
+                        {s.title}
+                      </span>
+                      <motion.span animate={{ rotate: open === i ? 45 : 0 }}>
+                        <Plus className="text-paper/80" />
+                      </motion.span>
+                    </button>
+                  </h3>
                   <AnimatePresence initial={false}>
                     {open === i && (
                       <motion.div
+                        id={`step-${s.no}-text`}
+                        role="region"
+                        aria-labelledby={`step-${s.no}`}
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -119,15 +126,15 @@ export default function Process() {
           </div>
 
           <div className="col-span-12 min-w-0 lg:col-span-5 lg:pl-6">
-            <p
-              className="font-mono text-[14px] uppercase tracking-wide text-paper/80"
+            <h3
+              className="font-mono text-[14px] font-normal uppercase tracking-wide text-paper/80"
             >
               Capabilities
-            </p>
-            <div className="mt-6 divide-y divide-background/15 border-y border-paper/15">
+            </h3>
+            <div className="mt-6 divide-y divide-paper/15 border-y border-paper/15">
               {CAPABILITIES.map((group) => (
                 <div key={group.name} className="py-6">
-                  <h3 className="text-[20px]">{group.name}</h3>
+                  <h4 className="text-[20px]">{group.name}</h4>
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {group.items.map((item) => (
                       <li

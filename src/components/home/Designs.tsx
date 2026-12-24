@@ -5,7 +5,7 @@ import { featuredDesigns } from "@/app/designs/data";
 
 export default function Designs() {
   return (
-    <section id="designs" className="scroll-mt-16 border-t border-border py-24 md:py-36">
+    <section id="designs" className="border-t border-border py-24 md:py-36">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <span className="font-mono text-[14px] text-muted-foreground">
           002 — Designs

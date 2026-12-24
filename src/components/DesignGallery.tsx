@@ -17,7 +17,7 @@ export default function DesignGallery({ designs }: { designs: Design[] }) {
             key={design.id}
             type="button"
             onClick={() => setSelected(i)}
-            className="group flex flex-col text-left"
+            className="reveal group flex flex-col text-left"
           >
             <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-secondary md:rounded-2xl">
               <Image

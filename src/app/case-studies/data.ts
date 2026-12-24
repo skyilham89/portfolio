@@ -54,6 +54,8 @@ export type Section = {
   paragraphs: string[];
   // Optional images shown full width under the paragraphs.
   images?: (string | StaticImageData)[];
+  // What each image shows, for people who can't see it. Same order as images.
+  imageAlts?: string[];
 };
 
 export type CaseStudy = {
@@ -162,6 +164,9 @@ const allCaseStudies: CaseStudy[] = [
           "I followed a double diamond process: business requirements and user research first, then user flows and the customer journey, then design, and finally handover to the client.",
         ],
         images: [carsifuProcess],
+        imageAlts: [
+          "Double diamond diagram. Discovery: business requirements and user research. Define: user flow and customer journey. Develop: design. Deliver: submission to client.",
+        ],
       },
       {
         heading: "Research",
@@ -170,6 +175,9 @@ const allCaseStudies: CaseStudy[] = [
           "From this I created two personas. Atina is 23 and buying her first car on a tight budget. Derred is 40 and upgrading to a safe, practical family car.",
         ],
         images: [carsifuPersonas],
+        imageAlts: [
+          "Two persona cards. Atina, 23, works in admin in KL and wants an affordable, reliable first car for commuting. Derred, 40, is an IT professional in KL replacing an old car with a safe, practical family car.",
+        ],
       },
       {
         heading: "From research to features",

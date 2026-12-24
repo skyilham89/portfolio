@@ -37,6 +37,9 @@ export default function Footer() {
                 className="flex min-h-11 items-center underline-offset-4 hover:underline"
               >
                 {link.label}
+                {link.href.startsWith("http") && (
+                  <span className="sr-only"> (opens in a new tab)</span>
+                )}
               </a>
             ))}
           </div>
