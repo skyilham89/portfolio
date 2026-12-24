@@ -27,7 +27,7 @@ export default function DesignGallery({ designs }: { designs: Design[] }) {
                 sizes="(max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <span className="absolute right-4 top-4 hidden size-11 items-center justify-center rounded-full bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex">
+              <span className="absolute right-4 top-4 hidden size-11 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex">
                 <ArrowUpRight size={20} />
               </span>
             </span>

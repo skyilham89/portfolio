@@ -37,6 +37,20 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before the first paint: uses the visitor's saved choice, or follows
+// their device setting until they pick one.
+const themeScript = `(function () {
+  var media = matchMedia("(prefers-color-scheme: dark)");
+  function saved() { try { return localStorage.getItem("theme"); } catch (e) { return null; } }
+  function apply() {
+    var theme = saved();
+    if (theme !== "light" && theme !== "dark") theme = media.matches ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+  }
+  apply();
+  media.addEventListener("change", apply);
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -50,6 +64,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <MotionProvider>
           <a
             href="#main"

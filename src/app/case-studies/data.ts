@@ -81,6 +81,8 @@ export type CaseStudy = {
   gallery: (string | StaticImageData)[];
   // Leave as "" when there is no Behance post; the link is then hidden.
   behanceUrl: string;
+  // Add this to show the study as a large card on the home page.
+  featured?: { problem: string; solution: string };
   // Set to true to take this study off the site (list, home page and its own
   // page) without deleting it. Set back to false to show it again.
   hidden?: boolean;
@@ -136,6 +138,12 @@ const allCaseStudies: CaseStudy[] = [
     heroImage: kiranaCover,
     gallery: [kiranaGallery1, kiranaGallery2, kiranaGallery3, kiranaGallery4],
     behanceUrl: "",
+    featured: {
+      problem:
+        "Articles, audio and video in one app could easily overwhelm people.",
+      solution:
+        "Gave reading, listening and watching their own tabs, with a mini-player that keeps going as you browse. Delivered in 14 weeks.",
+    },
   },
   {
     slug: "starcarsifu-website-redesign",
@@ -307,6 +315,12 @@ const allCaseStudies: CaseStudy[] = [
     heroImage: subscriptionCover,
     gallery: [subscriptionGallery1, subscriptionGallery2, subscriptionGallery3, subscriptionGallery4],
     behanceUrl: "",
+    featured: {
+      problem:
+        "Readers went through several pages before they could pay, and the plans were hard to compare.",
+      solution:
+        "Put the plans side by side and shortened the path to payment, then tested it with 4 people. The new design is live.",
+    },
   },
   {
     slug: "news-design-system",
@@ -357,6 +371,12 @@ const allCaseStudies: CaseStudy[] = [
     heroImage: designSystemCover,
     gallery: [designSystemGallery1, designSystemGallery2, designSystemGallery3],
     behanceUrl: "",
+    featured: {
+      problem:
+        "Each brand and page had grown its own versions of the same cards, buttons and menus.",
+      solution:
+        "Building one set of Figma components for The Star and Majoriti, tested on around 20 real page templates.",
+    },
   },
   {
     slug: "starproperty-website-redesign",

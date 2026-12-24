@@ -52,11 +52,11 @@ export default function Process() {
   return (
     <section
       id="process"
-      className="scroll-mt-24 bg-foreground py-24 text-background md:py-36"
+      className="scroll-mt-24 bg-ink py-24 text-paper md:py-36"
     >
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <span
-          className="font-mono text-[14px] text-background/80"
+          className="font-mono text-[14px] text-paper/80"
         >
           004 — How I work
         </span>
@@ -74,7 +74,7 @@ export default function Process() {
               the unknown.
             </h2>
 
-            <div className="mt-10 divide-y divide-background/15 border-y border-background/15">
+            <div className="mt-10 divide-y divide-background/15 border-y border-paper/15">
               {STEPS.map((s, i) => (
                 <div key={s.no}>
                   <button
@@ -95,7 +95,7 @@ export default function Process() {
                       {s.title}
                     </span>
                     <motion.span animate={{ rotate: open === i ? 45 : 0 }}>
-                      <Plus className="text-background/80" />
+                      <Plus className="text-paper/80" />
                     </motion.span>
                   </button>
                   <AnimatePresence initial={false}>
@@ -107,7 +107,7 @@ export default function Process() {
                         transition={{ duration: 0.35 }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-lg pb-7 pl-10 text-[18px] leading-relaxed text-background/80">
+                        <p className="max-w-lg pb-7 pl-10 text-[18px] leading-relaxed text-paper/80">
                           {s.body}
                         </p>
                       </motion.div>
@@ -120,11 +120,11 @@ export default function Process() {
 
           <div className="col-span-12 min-w-0 lg:col-span-5 lg:pl-6">
             <p
-              className="font-mono text-[14px] uppercase tracking-wide text-background/80"
+              className="font-mono text-[14px] uppercase tracking-wide text-paper/80"
             >
               Capabilities
             </p>
-            <div className="mt-6 divide-y divide-background/15 border-y border-background/15">
+            <div className="mt-6 divide-y divide-background/15 border-y border-paper/15">
               {CAPABILITIES.map((group) => (
                 <div key={group.name} className="py-6">
                   <h3 className="text-[20px]">{group.name}</h3>
@@ -132,7 +132,7 @@ export default function Process() {
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-background/20 px-3 py-1 text-[15px] text-background/80"
+                        className="rounded-full border border-paper/20 px-3 py-1 text-[15px] text-paper/80"
                       >
                         {item}
                       </li>

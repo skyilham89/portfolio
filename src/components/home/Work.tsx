@@ -1,19 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import type { CaseStudy } from "@/app/case-studies/data";
 
-type Project = {
-  slug: string;
-  title: string;
-  client: string;
-  year: string;
-  tags: string[];
-  image: string | StaticImageData;
-};
+type Project = Pick<
+  CaseStudy,
+  "slug" | "title" | "client" | "role" | "year" | "tags" | "image" | "featured"
+>;
 
 // Each filter shows the case studies that have the matching tag in data.ts.
 const FILTERS = [
@@ -24,9 +20,104 @@ const FILTERS = [
   { label: "Design systems", tag: "Design System" },
 ];
 
+function FeaturedCard({ project: p, wide }: { project: Project; wide: boolean }) {
+  return (
+    <Link
+      href={`/case-studies/${p.slug}`}
+      className={`fade-in group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-foreground/40 ${
+        wide ? "md:col-span-2 lg:grid lg:grid-cols-12" : ""
+      }`}
+    >
+      <div
+        className={`relative aspect-[16/10] overflow-hidden bg-secondary ${
+          wide ? "lg:col-span-7 lg:aspect-auto lg:min-h-[460px]" : ""
+        }`}
+      >
+        {p.image && (
+          <Image
+            src={p.image}
+            alt=""
+            fill
+            sizes={wide ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 768px) 100vw, 640px"}
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        )}
+      </div>
+
+      <div
+        className={`flex flex-1 flex-col p-6 md:p-8 ${wide ? "lg:col-span-5 lg:p-10" : ""}`}
+      >
+        <p className="font-mono text-[14px] text-muted-foreground">
+          {p.role} · {p.year}
+        </p>
+        <h3 className={`mt-3 ${wide ? "text-[32px] lg:text-[40px]" : "text-[28px]"}`}>
+          {p.title}
+        </h3>
+        <dl className="mt-6 flex flex-col gap-4 text-[16px] leading-relaxed">
+          <div>
+            <dt className="text-[15px] text-muted-foreground">The problem</dt>
+            <dd className="text-body">{p.featured!.problem}</dd>
+          </div>
+          <div>
+            <dt className="text-[15px] text-muted-foreground">What I did</dt>
+            <dd className="text-body">{p.featured!.solution}</dd>
+          </div>
+        </dl>
+        <span className="mt-auto flex items-center gap-2 pt-8 text-[16px] font-medium">
+          Read case study
+          <ArrowUpRight
+            size={18}
+            aria-hidden
+            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function ProjectRow({ project: p }: { project: Project }) {
+  return (
+    <li className="border-t border-border last:border-b">
+      <Link
+        href={`/case-studies/${p.slug}`}
+        className="group flex items-center gap-4 py-5 md:gap-8"
+      >
+        <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl bg-secondary md:w-36">
+          {p.image && (
+            <Image
+              src={p.image}
+              alt=""
+              fill
+              sizes="144px"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[20px] underline-offset-4 group-hover:underline md:text-[24px]">
+            {p.title}
+          </h3>
+          <p className="mt-1 text-[15px] text-muted-foreground">{p.tags.join(" · ")}</p>
+        </div>
+        <span className="hidden font-mono text-[14px] text-muted-foreground sm:block">
+          {p.year}
+        </span>
+        <ArrowUpRight
+          size={20}
+          aria-hidden
+          className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        />
+      </Link>
+    </li>
+  );
+}
+
 export default function Work({ projects }: { projects: Project[] }) {
   const [tag, setTag] = useState("");
   const shown = tag ? projects.filter((p) => p.tags.includes(tag)) : projects;
+  const featured = shown.filter((p) => p.featured);
+  const others = shown.filter((p) => !p.featured);
 
   return (
     <section id="work" className="scroll-mt-16 py-24 md:py-36">
@@ -64,51 +155,32 @@ export default function Work({ projects }: { projects: Project[] }) {
           {shown.length} case {shown.length === 1 ? "study" : "studies"} shown
         </p>
 
-        <motion.div layout className="relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((p) => (
-              <motion.div
-                layout
+        {featured.length > 0 && (
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {featured.map((p, i) => (
+              // The first is full width. The rest pair up, and one left without
+              // a partner goes full width too.
+              <FeaturedCard
                 key={p.slug}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35 }}
-              >
-                <Link
-                  href={`/case-studies/${p.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
-                    {p.image && (
-                      <Image
-                        src={p.image}
-                        alt=""
-                        fill
-                        sizes="(max-width: 768px) 100vw, 640px"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                      <ArrowUpRight size={20} />
-                    </div>
-                  </div>
-                  <div className="flex flex-1 items-end justify-between gap-4 p-6">
-                    <div>
-                      <h3 className="text-[24px]">{p.title}</h3>
-                      <p className="mt-2 text-[15px] text-muted-foreground">
-                        {p.tags.join(" · ")}
-                      </p>
-                    </div>
-                    <span className="shrink-0 font-mono text-[14px] text-muted-foreground">
-                      {p.year}
-                    </span>
-                  </div>
-                </Link>
-              </motion.div>
+                project={p}
+                wide={i === 0 || (i === featured.length - 1 && i % 2 === 1)}
+              />
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        )}
+
+        {others.length > 0 && (
+          <div className="mt-12 md:mt-16">
+            {featured.length > 0 && (
+              <h3 className="mb-6 text-[28px] md:text-[32px]">More projects</h3>
+            )}
+            <ul>
+              {others.map((p) => (
+                <ProjectRow key={p.slug} project={p} />
+              ))}
+            </ul>
+          </div>
+        )}
 
         <Link
           href="/case-studies"

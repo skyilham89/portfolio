@@ -18,7 +18,7 @@ type Props = {
 };
 
 const controlClass =
-  "flex size-11 shrink-0 items-center justify-center rounded-full border border-background/25 text-background transition-colors hover:bg-background hover:text-foreground";
+  "flex size-11 shrink-0 items-center justify-center rounded-full border border-paper/25 text-paper transition-colors hover:bg-paper hover:text-ink";
 
 // Uses a native modal <dialog>, which keeps keyboard focus inside, closes on
 // Escape and returns focus to the thumbnail that opened it.
@@ -58,13 +58,13 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
         if (e.key === "ArrowLeft") go(-1);
         if (e.key === "ArrowRight") go(1);
       }}
-      className="fixed inset-0 h-dvh max-h-none w-screen max-w-none bg-foreground/95 text-background backdrop:bg-transparent"
+      className="fixed inset-0 h-dvh max-h-none w-screen max-w-none bg-ink/95 text-paper backdrop:bg-transparent"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-10">
           <div className="min-w-0" aria-live="polite">
             <p className="truncate font-display text-[18px] font-medium">{item.title}</p>
-            <p className="truncate text-[15px] text-background/80">
+            <p className="truncate text-[15px] text-paper/80">
               {[item.caption, items.length > 1 && `${index + 1} of ${items.length}`]
                 .filter(Boolean)
                 .join(" · ")}

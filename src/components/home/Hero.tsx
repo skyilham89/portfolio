@@ -12,9 +12,9 @@ const MARQUEE = [
 export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
   const stats = [
     { value: "11+", label: "Years designing" },
-    { value: "3", label: "Companies & counting" },
+    { value: "3", label: "Companies" },
     { value: String(caseStudyCount), label: "Case studies" },
-    { value: "∞", label: "Cups of coffee" },
+    { value: "4,000+", label: "Component instances in my news design system" },
   ];
 
   return (
@@ -34,8 +34,9 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
 
           <div className="slide-up delay-2 col-span-12 flex flex-col justify-end gap-6 lg:col-span-3">
             <p className="max-w-md text-[18px] leading-relaxed text-body">
-              I&apos;m Muhamad Ilham — a UI/UX designer crafting calm, considered, and
-              wildly usable web & mobile interfaces for teams that care about the details.
+              I&apos;m Muhamad Ilham, a senior UI/UX designer in Malaysia. At Star Media
+              Group I design news sites, apps, subscriptions and design systems, from
+              research to developer handoff.
             </p>
             <a
               href="#work"
@@ -62,14 +63,14 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
         </dl>
       </div>
 
-      <div className="group mt-16 overflow-hidden border-y border-border bg-foreground py-4 md:mt-20">
+      <div className="group mt-16 overflow-hidden border-y border-border bg-ink py-4 md:mt-20">
         <div className="marquee flex w-max whitespace-nowrap group-hover:[animation-play-state:paused]">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex min-w-[100vw] justify-around">
               {MARQUEE.map((word) => (
                 <li
                   key={word}
-                  className="flex items-center gap-10 pr-10 font-display text-[28px] font-normal italic text-background md:text-[40px]"
+                  className="flex items-center gap-10 pr-10 font-display text-[28px] font-normal italic text-paper md:text-[40px]"
                 >
                   {word}
                   <ArrowUpRight className="text-accent" />

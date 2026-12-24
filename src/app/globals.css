@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
+  color-scheme: light;
+
   /* Palette */
   --background: #f3efe6;
   --foreground: #17150f;
@@ -11,6 +15,12 @@
   --lime: #d8ff3e;
   --border: rgba(23, 21, 15, 0.12);
   --input-background: #ece7db;
+  --bg-tertiary: #ded7c6;
+
+  /* Text on lime, and panels that stay dark in both themes */
+  --on-lime: #17150f;
+  --ink: #17150f;
+  --paper: #f3efe6;
 
   /* Fonts (loaded in layout.tsx) */
   --ff-display: var(--font-fraunces), Georgia, serif;
@@ -20,7 +30,6 @@
   /* Names used by the CSS modules */
   --bg-primary: var(--background);
   --bg-secondary: var(--secondary);
-  --bg-tertiary: #ded7c6;
   --text-primary: var(--foreground);
   --text-secondary: var(--body);
   --text-tertiary: var(--muted-foreground);
@@ -45,6 +54,21 @@
   --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #14120d;
+  --foreground: #f3efe6;
+  --card: #1e1b15;
+  --secondary: #2a261e;
+  --body: #d6cfc0;
+  --muted-foreground: #aea694;
+  --border: rgba(243, 239, 230, 0.16);
+  --input-background: #2a261e;
+  --bg-tertiary: #38332a;
+  --ink: #1e1b15;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -53,6 +77,9 @@
   --color-body: var(--body);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--lime);
+  --color-on-accent: var(--on-lime);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
   --color-border: var(--border);
   --color-input-background: var(--input-background);
   --font-display: var(--ff-display);
@@ -110,7 +137,7 @@
 
   ::selection {
     background: var(--lime);
-    color: var(--foreground);
+    color: var(--on-lime);
   }
 }
 
