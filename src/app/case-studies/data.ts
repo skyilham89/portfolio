@@ -16,6 +16,10 @@ import kiranaGallery1 from "@/imports/kirana-gallery-1.webp";
 import kiranaGallery2 from "@/imports/kirana-gallery-2.webp";
 import kiranaGallery3 from "@/imports/kirana-gallery-3.webp";
 import kiranaGallery4 from "@/imports/kirana-gallery-4.png";
+import kiranaFormats from "@/imports/kirana-formats.webp";
+import kiranaMiniPlayer from "@/imports/kirana-mini-player.webp";
+import kiranaTopics from "@/imports/kirana-topics.webp";
+import kiranaRecommended from "@/imports/kirana-recommended.webp";
 import subscriptionCover from "@/imports/subscription-cover.jpg";
 import subscriptionGallery1 from "@/imports/subscription-gallery-1.webp";
 import subscriptionGallery2 from "@/imports/subscription-gallery-2.jpg";
@@ -71,6 +75,8 @@ export type Decision = {
   image: StaticImageData;
   imageAlt: string;
   caption: string;
+  // Set to true for a close-up of a phone screen, so it is not enlarged.
+  phoneCloseUp?: boolean;
 };
 
 export type CaseStudy = {
@@ -122,6 +128,54 @@ const allCaseStudies: CaseStudy[] = [
       "Kirana brings content from Star Media Group's Malay-language brands, including mStar, Majoriti and Suria, into a single app. People can read the news, listen to radio and podcasts, and watch live TV and curated YouTube videos without switching between apps.",
       "I designed the app end to end over 14 weeks, from structuring the content and navigation to the final iOS and Android screens. The app has been delivered.",
     ],
+    summary: {
+      problem: "Articles, audio and video in one app could easily overwhelm people.",
+      solution:
+        "Gave reading, listening and watching their own tabs, with a mini-player that keeps going as you browse.",
+      outcome:
+        "Delivered in 14 weeks, from the content structure and navigation to the final iOS and Android screens.",
+    },
+    decisions: [
+      {
+        title: "A home for every format",
+        why: "Putting articles, audio and video in one app could easily overwhelm people.",
+        what: "Separate tabs for reading, listening and watching (Baca, Dengar, Tonton) give each format its own space, so they don't compete on one crowded screen.",
+        image: kiranaFormats,
+        imageAlt:
+          "Two phone screens side by side. Dengar shows live radio and featured programmes. Tonton shows live video and popular clips.",
+        caption: "The Dengar (listen) and Tonton (watch) screens",
+      },
+      {
+        title: "A player that follows you",
+        why: "Changing format shouldn't stop what someone is listening to.",
+        what: "Radio, podcasts and videos keep playing in a mini-player while people carry on browsing.",
+        image: kiranaMiniPlayer,
+        phoneCloseUp: true,
+        imageAlt:
+          "Bottom of the home screen: a news story with the mini-player below it, showing a programme title and a pause button, above the main tabs.",
+        caption: "The mini-player stays above the tabs while someone reads the news",
+      },
+      {
+        title: "My Picks personalisation",
+        why: "The app has to stay simple for a wide range of readers, who care about different topics.",
+        what: "Readers choose their topics, from courts and business to sport and entertainment, and get a 'Pilihan Saya' (My Picks) feed built around them.",
+        image: kiranaTopics,
+        phoneCloseUp: true,
+        imageAlt:
+          "Topic selection screen in Malay asking for at least three topics. Current affairs, fashion and food are selected, and a Skip option sits at the top.",
+        caption: "Choosing at least three topics, with the option to skip",
+      },
+      {
+        title: "Recommended across brands",
+        why: "Kirana brings several brands into one app, so people shouldn't have to visit each one separately.",
+        what: "The home screen mixes recommended stories from mStar, Majoriti and other brands with the latest updates for each format.",
+        image: kiranaRecommended,
+        phoneCloseUp: true,
+        imageAlt:
+          "The Disyorkan (Recommended) row on the home screen, with a story from mStar next to a story from Majoriti.",
+        caption: "Stories from mStar and Majoriti in one Disyorkan (Recommended) row",
+      },
+    ],
     sections: [
       {
         heading: "The challenge",
@@ -160,6 +214,7 @@ const allCaseStudies: CaseStudy[] = [
     image: kiranaCover,
     heroImage: kiranaCover,
     gallery: [kiranaGallery1, kiranaGallery2, kiranaGallery3, kiranaGallery4],
+    galleryLabels: ["Home screen", "Dengar (listen)", "Tonton (watch)", "Choosing topics"],
     behanceUrl: "",
     featured: {
       problem:

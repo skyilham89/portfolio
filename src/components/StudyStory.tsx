@@ -45,6 +45,7 @@ function DecisionRow({ decision }: { decision: Decision }) {
   const { image } = decision;
   // Phone screens stay near their real size instead of filling the column.
   const isPhone = image.height > image.width;
+  const maxWidth = isPhone ? "max-w-[320px]" : decision.phoneCloseUp ? "max-w-[400px]" : "";
   return (
     <li className="grid items-center gap-8 py-10 md:grid-cols-12 md:gap-10 md:py-14">
       <div className="md:col-span-5">
@@ -61,10 +62,8 @@ function DecisionRow({ decision }: { decision: Decision }) {
           <Image
             src={image}
             alt={decision.imageAlt}
-            sizes={isPhone ? "320px" : "(max-width: 768px) 100vw, 640px"}
-            className={`mx-auto h-auto w-full rounded-xl border border-border bg-white ${
-              isPhone ? "max-w-[320px]" : ""
-            }`}
+            sizes={maxWidth ? "400px" : "(max-width: 768px) 100vw, 640px"}
+            className={`mx-auto h-auto w-full rounded-xl border border-border bg-white ${maxWidth}`}
           />
         </div>
         <figcaption className="mt-3 text-[15px] text-muted-foreground">{decision.caption}</figcaption>
