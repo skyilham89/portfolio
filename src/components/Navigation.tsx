@@ -16,6 +16,23 @@ const LINKS = [
   { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
+type NavLinkProps = {
+  href: string;
+  section?: string;
+  className: string;
+  onClick?: () => void;
+  "aria-current"?: "true";
+  children: React.ReactNode;
+};
+
+// On the home page, links with a section are plain in-page anchors, so the
+// browser does the scrolling. next/link changes the address without scrolling
+// when the site is served from /portfolio/ with a trailing slash.
+function NavLink({ href, section, ...props }: NavLinkProps) {
+  const onHome = usePathname() === "/";
+  return onHome && section ? <a href={`#${section}`} {...props} /> : <Link href={href} {...props} />;
+}
+
 export default function Navigation() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -61,11 +78,6 @@ export default function Navigation() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // On the home page, links scroll to the matching section. Elsewhere they
-  // open the full page.
-  const hrefFor = (link: (typeof LINKS)[number]) =>
-    pathname === "/" && link.section ? `/#${link.section}` : link.href;
-
   const isActive = (link: (typeof LINKS)[number]) =>
     pathname === "/"
       ? !!link.section && link.section === section
@@ -96,9 +108,10 @@ export default function Navigation() {
           }`}
         >
           {LINKS.map((link) => (
-            <Link
+            <NavLink
               key={link.label}
-              href={hrefFor(link)}
+              href={link.href}
+              section={link.section}
               aria-current={isActive(link) ? "true" : undefined}
               className={`relative rounded-full px-4 py-2 text-[14px] transition-colors hover:text-foreground ${
                 isActive(link) ? "text-foreground" : "text-muted-foreground"
@@ -112,16 +125,17 @@ export default function Navigation() {
                 />
               )}
               <span className="relative">{link.label}</span>
-            </Link>
+            </NavLink>
           ))}
         </nav>
 
-        <Link
+        <NavLink
           href="/#contact"
+          section="contact"
           className="hidden rounded-full bg-foreground px-5 py-3 text-[14px] text-background transition-transform hover:-translate-y-0.5 md:block"
         >
           Let&apos;s talk
-        </Link>
+        </NavLink>
 
         <button
           type="button"
@@ -144,15 +158,16 @@ export default function Navigation() {
             className="mx-5 mt-3 overflow-hidden rounded-2xl border border-border bg-card p-3 md:hidden"
           >
             {LINKS.map((link) => (
-              <Link
+              <NavLink
                 key={link.label}
-                href={hrefFor(link)}
+                href={link.href}
+              section={link.section}
               aria-current={isActive(link) ? "true" : undefined}
                 onClick={() => setOpen(false)}
                 className="block rounded-xl px-4 py-3 font-display text-[18px] transition-colors hover:bg-secondary"
               >
                 {link.label}
-              </Link>
+              </NavLink>
             ))}
           </motion.nav>
         )}
