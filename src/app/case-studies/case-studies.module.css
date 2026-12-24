@@ -113,7 +113,7 @@
 .year {
   font-family: var(--ff-mono);
   color: var(--text-tertiary);
-  font-size: 1.1rem;
+  font-size: 0.875rem;
 }
 
 .tags {
@@ -123,7 +123,7 @@
 }
 
 .tag {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   padding: 0.2rem 0.6rem;
   background-color: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -138,7 +138,7 @@
 
 .contentCol p {
   color: var(--text-secondary);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   margin-bottom: var(--space-md);
   line-height: 1.6;
 }

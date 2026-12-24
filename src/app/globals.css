@@ -6,7 +6,8 @@
   --foreground: #17150f;
   --card: #faf7f0;
   --secondary: #e8e2d4;
-  --muted-foreground: #6b6555;
+  --body: #3d392f; /* paragraphs */
+  --muted-foreground: #5b5546; /* labels, captions and dates */
   --lime: #d8ff3e;
   --border: rgba(23, 21, 15, 0.12);
   --input-background: #ece7db;
@@ -21,7 +22,7 @@
   --bg-secondary: var(--secondary);
   --bg-tertiary: #ded7c6;
   --text-primary: var(--foreground);
-  --text-secondary: var(--muted-foreground);
+  --text-secondary: var(--body);
   --text-tertiary: var(--muted-foreground);
   --glass-bg: var(--card);
   --glass-border: var(--border);
@@ -49,6 +50,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-secondary: var(--secondary);
+  --color-body: var(--body);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--lime);
   --color-border: var(--border);

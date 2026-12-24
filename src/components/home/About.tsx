@@ -16,7 +16,7 @@ export default function About() {
           <div className="col-span-12 min-w-0 lg:col-span-5">
             <div className="sticky top-28">
               <span
-                className="font-mono text-[13px] tracking-tight text-muted-foreground"
+                className="font-mono text-[14px] text-muted-foreground"
               >
                 003 — About
               </span>
@@ -43,14 +43,14 @@ export default function About() {
               style={{ fontWeight: 400 }}
             >
               I believe the best interfaces{" "}
-              <span style={{ fontStyle: "italic", fontWeight: 300 }}>
+              <span style={{ fontStyle: "italic", fontWeight: 400 }}>
                 disappear
               </span>{" "}
               — leaving only the thing a person came to do. My job is to remove
               everything between intent and outcome.
             </h2>
 
-            <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-muted-foreground">
+            <p className="mt-8 max-w-xl text-[18px] leading-relaxed text-body">
               Over 11 years I&apos;ve designed user-centered web and mobile interfaces
               for media and digital platforms — from wireframes and user flows to
               interactive prototypes and design systems. I care most about the
@@ -67,7 +67,7 @@ export default function About() {
               ].map((row) => (
                 <div key={row.t} className="bg-card p-6">
                   <p
-                    className="font-mono text-[12px] uppercase tracking-wide text-muted-foreground"
+                    className="font-mono text-[14px] uppercase tracking-wide text-muted-foreground"
                   >
                     {row.t}
                   </p>
@@ -78,7 +78,7 @@ export default function About() {
 
             <div className="mt-12">
               <p
-                className="font-mono text-[12px] uppercase tracking-wide text-muted-foreground"
+                className="font-mono text-[14px] uppercase tracking-wide text-muted-foreground"
               >
                 Experience across
               </p>

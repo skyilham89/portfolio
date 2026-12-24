@@ -33,11 +33,11 @@ export default function Work({ projects }: { projects: Project[] }) {
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="font-mono text-[13px] tracking-tight text-muted-foreground">
+            <span className="font-mono text-[14px] text-muted-foreground">
               001 — Selected Work
             </span>
             <h2 className="mt-3 max-w-xl text-[44px] leading-[1.02] md:text-[64px]">
-              Case studies, not <em className="font-light">screenshots.</em>
+              Case studies, not <em className="font-normal">screenshots.</em>
             </h2>
           </div>
 
@@ -48,7 +48,7 @@ export default function Work({ projects }: { projects: Project[] }) {
                 type="button"
                 onClick={() => setTag(f.tag)}
                 aria-pressed={tag === f.tag}
-                className={`min-h-11 rounded-full border px-4 text-[14px] transition-colors ${
+                className={`min-h-11 rounded-full border px-4 text-[15px] transition-colors ${
                   tag === f.tag
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
@@ -100,7 +100,7 @@ export default function Work({ projects }: { projects: Project[] }) {
                         {p.tags.join(" · ")}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-[13px] text-muted-foreground">
+                    <span className="shrink-0 font-mono text-[14px] text-muted-foreground">
                       {p.year}
                     </span>
                   </div>

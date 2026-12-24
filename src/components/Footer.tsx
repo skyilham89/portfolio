@@ -24,7 +24,7 @@ export default function Footer() {
         <p className="font-display text-[clamp(3.5rem,12vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.03em]">
           Ilham<span className="text-accent">.</span>
         </p>
-        <div className="flex flex-col gap-1 font-mono text-[13px] text-background/60 md:text-right">
+        <div className="flex flex-col gap-1 font-mono text-[14px] text-background/80 md:text-right">
           <div className="mb-3 flex flex-wrap gap-x-6 font-sans text-[15px] text-background md:justify-end">
             {[{ label: "Email", href: `mailto:${EMAIL}` }, ...SOCIALS].map((link) => (
               <a

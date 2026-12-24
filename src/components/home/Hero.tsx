@@ -22,18 +22,18 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 min-w-0 lg:col-span-9">
-            <p className="fade-in mb-6 flex items-center gap-3 font-mono text-[13px] tracking-tight text-muted-foreground">
+            <p className="fade-in mb-6 flex items-center gap-3 font-mono text-[14px] text-muted-foreground">
               <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
               Available for freelance opportunities
             </p>
             <h1 className="slide-up text-[clamp(2.75rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.03em]">
-              Designing <em className="block font-light">interfaces</em> people{" "}
+              Designing <em className="block font-normal md:font-light">interfaces</em> people{" "}
               <span className="text-muted-foreground">actually feel.</span>
             </h1>
           </div>
 
           <div className="slide-up delay-2 col-span-12 flex flex-col justify-end gap-6 lg:col-span-3">
-            <p className="max-w-md text-[17px] leading-relaxed text-muted-foreground">
+            <p className="max-w-md text-[18px] leading-relaxed text-body">
               I&apos;m Muhamad Ilham — a UI/UX designer crafting calm, considered, and
               wildly usable web & mobile interfaces for teams that care about the details.
             </p>
@@ -53,7 +53,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
         <dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:mt-20 md:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse justify-end gap-1 bg-card p-6">
-              <dt className="text-[14px] text-muted-foreground">{s.label}</dt>
+              <dt className="text-[15px] text-muted-foreground">{s.label}</dt>
               <dd className="font-display text-[40px] font-medium leading-none tracking-tight">
                 {s.value}
               </dd>
@@ -69,7 +69,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
               {MARQUEE.map((word) => (
                 <li
                   key={word}
-                  className="flex items-center gap-10 pr-10 font-display text-[28px] font-light italic text-background md:text-[40px]"
+                  className="flex items-center gap-10 pr-10 font-display text-[28px] font-normal italic text-background md:text-[40px]"
                 >
                   {word}
                   <ArrowUpRight className="text-accent" />

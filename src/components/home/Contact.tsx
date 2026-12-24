@@ -32,19 +32,19 @@ export default function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-border bg-input-background px-4 py-3.5 text-[16px] font-normal outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground focus:ring-1 focus:ring-foreground";
+    "w-full rounded-xl border border-border bg-input-background px-4 py-3.5 text-[16px] font-normal outline-none transition-colors placeholder:text-body focus:border-foreground focus:ring-1 focus:ring-foreground";
 
   return (
     <section id="contact" className="scroll-mt-16 py-24 md:py-36">
       <div className="mx-auto grid max-w-[1320px] grid-cols-12 gap-x-6 gap-y-12 px-5 md:px-10">
         <div className="col-span-12 min-w-0 lg:col-span-6">
-          <span className="font-mono text-[13px] tracking-tight text-muted-foreground">
+          <span className="font-mono text-[14px] text-body">
             005 — Contact
           </span>
           <h2 className="mt-4 text-[clamp(2.75rem,8vw,5rem)] leading-[0.98] tracking-[-0.03em]">
-            Have a project <em className="font-light">worth doing?</em>
+            Have a project <em className="font-normal">worth doing?</em>
           </h2>
-          <p className="mt-6 max-w-md text-[17px] leading-relaxed text-muted-foreground">
+          <p className="mt-6 max-w-md text-[18px] leading-relaxed text-body">
             I&apos;m always open to discussing product design work or partnership
             opportunities. Tell me what you&apos;re building and where it&apos;s stuck.
           </p>
@@ -115,7 +115,7 @@ export default function Contact() {
             Write the email
             <ArrowUpRight size={18} />
           </button>
-          <p role="status" className="text-[14px] text-muted-foreground">
+          <p role="status" className="text-[15px] text-muted-foreground">
             {opened
               ? `Your email app should now be open with the message ready to send. If not, write to ${EMAIL}.`
               : "This opens your email app with the message filled in."}

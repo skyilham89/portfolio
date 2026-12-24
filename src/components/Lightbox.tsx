@@ -64,7 +64,7 @@ export default function Lightbox({ items, index, onIndexChange, onClose }: Props
         <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-10">
           <div className="min-w-0" aria-live="polite">
             <p className="truncate font-display text-[18px] font-medium">{item.title}</p>
-            <p className="truncate text-[14px] text-background/70">
+            <p className="truncate text-[15px] text-background/80">
               {[item.caption, items.length > 1 && `${index + 1} of ${items.length}`]
                 .filter(Boolean)
                 .join(" · ")}

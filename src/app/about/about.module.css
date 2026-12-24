@@ -67,6 +67,8 @@
 }
 
 .experienceHeader span {
+  flex-shrink: 0;
+  font-size: 0.875rem;
   font-family: var(--ff-mono);
   color: var(--text-tertiary);
 }
@@ -82,8 +84,8 @@
   list-style-type: disc;
   padding-left: 1.5rem;
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 .experienceItem li {
