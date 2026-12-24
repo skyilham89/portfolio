@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Muhamad Ilham, a Senior UI/UX and Product Designer at Star Media Group with 12+ years of web and mobile design experience.",
+    "About Muhamad Ilham, a Senior UI/UX and Product Designer at Star Media Group with 11+ years of web and mobile design experience.",
 };
 
 export default function About() {
@@ -34,7 +34,7 @@ export default function About() {
         <div className={`slide-up delay-1 ${styles.contentCol}`}>
           <h1>Hello, I'm Ilham.</h1>
           <p className={styles.intro}>
-            I design mobile and web products that people use every day. Over 11+ years I've worked across media, automotive, government, healthcare and event ticketing.
+            I design mobile and web products that people use every day. Over 11 years I've worked across media, automotive, government, healthcare and event ticketing.
           </p>
           <p className={styles.intro}>
             At Star Media Group I lead UI/UX across brands like The Star, StarCarSifu, StarProperty and StarBiz, from research to developer handoff. I'm building a shared Figma design system for The Star and Majoriti, and I help my team get the most out of new Figma features. I enjoy turning messy requirements into simple, tested interfaces, and working closely with developers to ship them.

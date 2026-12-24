@@ -10,7 +10,7 @@ const CLIENTS = ["Star Media Group", "Touchpoint International", "Pocket Pixel"]
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 border-t border-border py-24 md:py-36">
+    <section id="about" className="border-t border-border py-24 md:py-36">
       <div className="mx-auto max-w-[1320px] px-5 md:px-10">
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 min-w-0 lg:col-span-5">
@@ -21,8 +21,8 @@ export default function About() {
                 003 — About
               </span>
               <motion.div
-                initial={{ opacity: 0, scale: 0.97 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.94 }}
+                whileInView={{ scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
                 className="mt-5 overflow-hidden rounded-2xl border border-border bg-secondary"
@@ -58,7 +58,7 @@ export default function About() {
               second-order effects of every decision.
             </p>
 
-            <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+            <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
               {[
                 { t: "Currently", d: "UI/UX Designer, Star Media Group Berhad" },
                 { t: "Based in", d: "Jenjarom, Selangor (GMT+8)" },
@@ -66,15 +66,15 @@ export default function About() {
                 { t: "Tools", d: "Figma, Adobe CC, Framer, HTML/CSS" },
               ].map((row) => (
                 <div key={row.t} className="bg-card p-6">
-                  <p
+                  <dt
                     className="font-mono text-[14px] uppercase tracking-wide text-muted-foreground"
                   >
                     {row.t}
-                  </p>
-                  <p className="mt-2 text-[16px]">{row.d}</p>
+                  </dt>
+                  <dd className="mt-2 text-[16px]">{row.d}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
             <div className="mt-12">
               <p
@@ -82,17 +82,17 @@ export default function About() {
               >
                 Experience across
               </p>
-              <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
+              <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
                 {CLIENTS.map((c) => (
-                  <span
+                  <li
                     key={c}
-                    className="text-[22px] text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-[22px] text-muted-foreground"
                     style={{ fontFamily: "var(--ff-display)", fontWeight: 500 }}
                   >
                     {c}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <Link

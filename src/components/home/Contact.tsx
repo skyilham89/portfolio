@@ -32,10 +32,10 @@ export default function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-border bg-input-background px-4 py-3.5 text-[16px] font-normal outline-none transition-colors placeholder:text-body focus:border-foreground focus:ring-1 focus:ring-foreground";
+    "w-full rounded-xl border border-field-border bg-input-background px-4 py-3.5 text-[16px] font-normal outline-hidden transition-colors placeholder:text-body focus:border-foreground focus:ring-1 focus:ring-foreground";
 
   return (
-    <section id="contact" className="scroll-mt-16 py-24 md:py-36">
+    <section id="contact" className="py-24 md:py-36">
       <div className="mx-auto grid max-w-[1320px] grid-cols-12 gap-x-6 gap-y-12 px-5 md:px-10">
         <div className="col-span-12 min-w-0 lg:col-span-6">
           <span className="font-mono text-[14px] text-body">
@@ -61,7 +61,7 @@ export default function Contact() {
                 type="button"
                 onClick={copyEmail}
                 aria-label="Copy email address"
-                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border transition-colors hover:border-foreground"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-field-border transition-colors hover:border-foreground"
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
               </button>
@@ -85,6 +85,7 @@ export default function Contact() {
                   className="flex min-h-11 items-center text-[15px] text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   {s.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               ))}
             </div>
@@ -95,6 +96,7 @@ export default function Contact() {
           onSubmit={submit}
           className="col-span-12 flex flex-col gap-4 self-start rounded-2xl border border-border bg-card p-6 md:p-8 lg:col-span-6"
         >
+          <p className="text-[15px] text-body">Please fill in both fields.</p>
           <label className="flex flex-col gap-2 text-[14px] font-medium">
             Your name
             <input className={field} name="name" autoComplete="name" required />

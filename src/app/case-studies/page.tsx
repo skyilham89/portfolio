@@ -3,6 +3,7 @@ import Image from "next/image";
 import styles from "./case-studies.module.css";
 import type { Metadata } from "next";
 import { caseStudies } from "./data";
+import CoverTransition from "@/components/CoverTransition";
 
 export const metadata: Metadata = {
   title: "Case Studies",
@@ -19,28 +20,29 @@ export default function CaseStudies() {
       </div>
 
       <div className={`container section ${styles.list}`}>
-        {caseStudies.map((study, index) => (
+        {caseStudies.map((study) => (
           <div
             key={study.slug}
-            className={`${styles.card} slide-up`}
-            style={{ animationDelay: `${Math.min(index, 1) * 0.1 + 0.1}s` }}
+            className={`${styles.card} reveal`}
           >
-            <div className={styles.imageCol}>
-              {study.image ? (
-                <Image
-                  src={study.image}
-                  alt={study.title}
-                  fill
-                  sizes="(max-width: 992px) 100vw, 50vw"
-                  className={styles.image}
-                />
-              ) : (
-                <div className={styles.placeholder}>
-                  <span>+</span>
-                  <small>Add thumbnail · data.ts</small>
-                </div>
-              )}
-            </div>
+            <CoverTransition slug={study.slug}>
+              <div className={styles.imageCol}>
+                {study.image ? (
+                  <Image
+                    src={study.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 992px) 100vw, 50vw"
+                    className={styles.image}
+                  />
+                ) : (
+                  <div className={styles.placeholder}>
+                    <span>+</span>
+                    <small>Add thumbnail · data.ts</small>
+                  </div>
+                )}
+              </div>
+            </CoverTransition>
             <div className={styles.contentCol}>
                <div className={styles.meta}>
                  <span className={styles.year}>{study.year}</span>

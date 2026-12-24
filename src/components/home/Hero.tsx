@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
+import Marquee from "@/components/Marquee";
 
 const MARQUEE = [
   "Product Design",
@@ -26,9 +27,12 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
               <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
               Available for freelance opportunities
             </p>
-            <h1 className="slide-up text-[clamp(2.75rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.03em]">
-              Designing <em className="block font-normal md:font-light">interfaces</em> people{" "}
-              <span className="text-muted-foreground">actually feel.</span>
+            <h1 className="text-[clamp(2.75rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.03em]">
+              <span className="headline-line">Designing </span>
+              <em className="headline-line delay-1 font-normal md:font-light">interfaces </em>
+              <span className="headline-line delay-2">
+                people <span className="text-muted-foreground">actually feel.</span>
+              </span>
             </h1>
           </div>
 
@@ -63,23 +67,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
         </dl>
       </div>
 
-      <div className="group mt-16 overflow-hidden border-y border-border bg-ink py-4 md:mt-20">
-        <div className="marquee flex w-max whitespace-nowrap group-hover:[animation-play-state:paused]">
-          {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1} className="flex min-w-[100vw] justify-around">
-              {MARQUEE.map((word) => (
-                <li
-                  key={word}
-                  className="flex items-center gap-10 pr-10 font-display text-[28px] font-normal italic text-paper md:text-[40px]"
-                >
-                  {word}
-                  <ArrowUpRight className="text-accent" />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <Marquee words={MARQUEE} />
     </section>
   );
 }

@@ -16,9 +16,29 @@ const isDark = () => document.documentElement.dataset.theme === "dark";
 export default function ThemeToggle() {
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement;
     const theme = isDark() ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
+    const apply = () => {
+      root.dataset.theme = theme;
+    };
+
+    // The new theme spreads out from the button where the browser supports it.
+    if (
+      document.startViewTransition &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const box = e.currentTarget.getBoundingClientRect();
+      root.style.setProperty("--wipe-x", `${box.left + box.width / 2}px`);
+      root.style.setProperty("--wipe-y", `${box.top + box.height / 2}px`);
+      root.classList.add("theme-wipe");
+      document
+        .startViewTransition(apply)
+        .finished.finally(() => root.classList.remove("theme-wipe"));
+    } else {
+      apply();
+    }
+
     try {
       localStorage.setItem("theme", theme);
     } catch {

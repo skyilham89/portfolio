@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -39,6 +39,7 @@ export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState("");
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -73,7 +74,9 @@ export default function Navigation() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -86,6 +89,7 @@ export default function Navigation() {
 
   return (
     <header
+      style={{ viewTransitionName: "site-header" }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled ? "py-3" : "py-5"
       }`}
@@ -100,6 +104,7 @@ export default function Navigation() {
         >
           <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
           <span className="font-mono text-[14px]">muhamad_ilham</span>
+          <span className="sr-only">, home</span>
         </Link>
 
         <nav
@@ -122,7 +127,10 @@ export default function Navigation() {
             >
               {isActive(link) && (
                 <motion.span
-                  layoutId="nav-pill"
+                  // One pill per page: it slides between links while scrolling,
+                  // but not across a page change, where the scroll jump throws it off.
+                  key={pathname}
+                  layoutId={`nav-pill-${pathname}`}
                   className="absolute inset-0 rounded-full bg-accent"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
@@ -144,10 +152,12 @@ export default function Navigation() {
   
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setOpen((v) => !v)}
             className="flex size-11 items-center justify-center rounded-full border border-border bg-card lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls={open ? "mobile-menu" : undefined}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -157,6 +167,7 @@ export default function Navigation() {
       <AnimatePresence>
         {open && (
           <motion.nav
+            id="mobile-menu"
             aria-label="Main"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}

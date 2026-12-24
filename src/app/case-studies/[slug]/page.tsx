@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies, getCaseStudy } from "../data";
+import CoverTransition from "@/components/CoverTransition";
 import Gallery from "@/components/Gallery";
 
 export async function generateMetadata({
@@ -75,15 +76,17 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
       </div>
 
       {/* Hero image — add `heroImage` in data.ts to replace this placeholder */}
-      <div className={`fade-in delay-3 container ${styles.heroWrap}`}>
+      <div className={`container ${styles.heroWrap}`}>
         {study.heroImage ? (
-          <Image
-            src={study.heroImage}
-            alt={`${study.title} hero`}
-            sizes="(max-width: 1100px) 100vw, 1100px"
-            className={styles.heroImage}
-            preload
-          />
+          <CoverTransition slug={study.slug}>
+            <Image
+              src={study.heroImage}
+              alt={`Cover image for ${study.title}`}
+              sizes="(max-width: 1100px) 100vw, 1100px"
+              className={styles.heroImage}
+              preload
+            />
+          </CoverTransition>
         ) : (
           <div className={`${styles.imgPlaceholder} ${styles.heroPlaceholder}`}>
             <span className={styles.placeholderPlus}>+</span>
@@ -102,7 +105,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
         </section>
 
         {study.sections?.map((section) => (
-          <section key={section.heading} className={styles.section}>
+          <section key={section.heading} className={`reveal ${styles.section}`}>
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
@@ -111,7 +114,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
               <Image
                 key={i}
                 src={src}
-                alt={`${study.title}: ${section.heading} ${i + 1}`}
+                alt={section.imageAlts?.[i] ?? `${study.title}: ${section.heading} ${i + 1}`}
                 sizes="(max-width: 1100px) 100vw, 1100px"
                 className={styles.heroImage}
                 style={{ marginTop: "1.5rem" }}
@@ -124,7 +127,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
           <h2>Key Highlights</h2>
           <div className={styles.highlights}>
             {study.highlights.map((h) => (
-              <div key={h.title} className={styles.highlight}>
+              <div key={h.title} className={`reveal ${styles.highlight}`}>
                 <h3>{h.title}</h3>
                 <p>{h.description}</p>
               </div>
@@ -155,6 +158,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
               className={styles.behanceLink}
             >
               View the full case study on Behance &rarr;
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </section>
         )}
@@ -172,17 +176,19 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
             </span>
             <ArrowRight className="transition-transform group-hover:translate-x-1" />
           </div>
-          <div className="relative order-first aspect-[16/9] overflow-hidden bg-secondary md:order-last">
-            {next.image && (
-              <Image
-                src={next.image}
-                alt=""
-                fill
-                sizes="(max-width: 768px) 100vw, 660px"
-                className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-            )}
-          </div>
+          <CoverTransition slug={next.slug}>
+            <div className="relative order-first aspect-[16/9] overflow-hidden bg-secondary md:order-last">
+              {next.image && (
+                <Image
+                  src={next.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 100vw, 660px"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+            </div>
+          </CoverTransition>
         </Link>
       </nav>
     </article>
