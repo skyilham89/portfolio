@@ -12,7 +12,7 @@ export function StudySummary({ summary }: { summary: NonNullable<CaseStudy["summ
   const items = [
     ["The problem", summary.problem],
     ["What I did", summary.solution],
-    ["Outcome", summary.outcome],
+    [summary.outcomeLabel ?? "Outcome", summary.outcome],
   ];
   return (
     <section aria-label="Summary" className="container">
@@ -98,6 +98,14 @@ export function StudyStory({ study, decisions }: { study: CaseStudy; decisions: 
           ))}
         </ul>
       </section>
+
+      {study.closing && (
+        <Row heading={study.closing.heading}>
+          {study.closing.paragraphs.map((text) => (
+            <p key={text} className={bodyClass}>{text}</p>
+          ))}
+        </Row>
+      )}
 
       <section className="border-t border-border pt-10 md:pt-14">
         <h2 className={`${headingClass} mb-8`}>Full screens</h2>
