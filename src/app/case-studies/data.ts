@@ -21,6 +21,11 @@ import subscriptionGallery1 from "@/imports/subscription-gallery-1.webp";
 import subscriptionGallery2 from "@/imports/subscription-gallery-2.jpg";
 import subscriptionGallery3 from "@/imports/subscription-gallery-3.webp";
 import subscriptionGallery4 from "@/imports/subscription-gallery-4.webp";
+import subscriptionPlans from "@/imports/subscription-plans.webp";
+import subscriptionMobilePlans from "@/imports/subscription-mobile-plans.webp";
+import subscriptionOtherPlans from "@/imports/subscription-other-plans.webp";
+import subscriptionEveryReader from "@/imports/subscription-every-reader.webp";
+import subscriptionWelcome from "@/imports/subscription-welcome.webp";
 import designSystemCover from "@/imports/design-system-cover.jpg";
 import designSystemGallery1 from "@/imports/design-system-gallery-1.webp";
 import designSystemGallery2 from "@/imports/design-system-gallery-2.webp";
@@ -58,6 +63,16 @@ export type Section = {
   imageAlts?: string[];
 };
 
+// One design decision, shown beside the screen it explains.
+export type Decision = {
+  title: string;
+  why: string;
+  what: string;
+  image: StaticImageData;
+  imageAlt: string;
+  caption: string;
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -65,6 +80,10 @@ export type CaseStudy = {
   description: string;
   about: string[];
   highlights: Highlight[];
+  // Add both of these to use the story layout: a short summary at the top and
+  // each decision beside its screen. Decisions then replace the highlights.
+  summary?: { problem: string; solution: string; outcome: string };
+  decisions?: Decision[];
   // Optional extra sections shown after the overview (e.g. "The challenge").
   sections?: Section[];
   role: string;
@@ -81,6 +100,8 @@ export type CaseStudy = {
   // gallery on the detail page. While empty, placeholders are shown so you know
   // where to drop your own screenshots.
   gallery: (string | StaticImageData)[];
+  // Optional name for each gallery image, in the same order.
+  galleryLabels?: string[];
   // Leave as "" when there is no Behance post; the link is then hidden.
   behanceUrl: string;
   // Add this to show the study as a large card on the home page.
@@ -268,7 +289,61 @@ const allCaseStudies: CaseStudy[] = [
       "A redesign of The Star's paid subscription page and purchase flow for desktop, tablet and mobile, shaped by a review of more than 10 international news publishers.",
     about: [
       "The Star Digital Access is the paid plan for TheStar.com.my and The Star app. I redesigned its subscription page and purchase flow for desktop, tablet and mobile, from early research to developer handoff. The new design is live.",
-      "Before designing, I compared how more than 10 international news publishers present their plans, including bundles, student and group offers, and gift subscriptions.",
+    ],
+    summary: {
+      problem:
+        "Readers went through several pages before they could pay, and the plans were hard to compare.",
+      solution:
+        "Put the plans side by side, shortened the path to payment and gave ePaper and print their own section.",
+      outcome:
+        "The new design is live. In testing, all 4 participants completed a subscription and preferred it.",
+    },
+    decisions: [
+      {
+        title: "Plans you can compare at a glance",
+        why: "The old plans were hard to compare, and most publishers I studied show just two or three core plans.",
+        what: "Monthly, 12-month (marked Best Value) and a one-month free trial sit side by side, with one shared list of what every plan includes.",
+        image: subscriptionPlans,
+        imageAlt:
+          "Three plan cards in a row: Monthly at RM 13.90, 12 Months at RM 12.33 a month marked Best Value and selected, and a 1 month free trial. One list of benefits and a Subscribe button sit below.",
+        caption: "Plan cards on desktop",
+      },
+      {
+        title: "Fewer steps to pay",
+        why: "Readers went through several pages before they could pay.",
+        what: "The flow is designed to cut the jump to a separate payment page, with payment options such as FPX and e-wallets shown up front.",
+        image: subscriptionMobilePlans,
+        imageAlt:
+          "Phone screen with the three plans stacked, the list of benefits below them and a Subscribe button at the end.",
+        caption: "Plans, benefits and the Subscribe button together on a phone",
+      },
+      {
+        title: "ePaper and print, easier to find",
+        why: "In testing, 3 of the 4 participants could not find the other plans from the home page.",
+        what: "The final design gives ePaper and print their own section on the subscription page, with a clear link to the Newsstand bundles.",
+        image: subscriptionOtherPlans,
+        imageAlt:
+          "Other Subscription Plans section with a card for The Star ePaper, a card for The Star Newspaper and a Go to Newsstand button.",
+        caption: "The Other Subscription Plans section",
+      },
+      {
+        title: "A path for every reader",
+        why: "Other publishers also offer extras such as student, group and corporate plans.",
+        what: "Corporate and group rates, student pricing, and promo and Newsstand codes sit on the same page as the main plans.",
+        image: subscriptionEveryReader,
+        imageAlt:
+          "Tablet screen with a link for free, corporate and Newsstand codes above the plans, and corporate, group and student offers below them.",
+        caption: "Codes above the plans, group and student offers below, on a tablet",
+      },
+      {
+        title: "A welcome after subscribing",
+        why: "A new subscriber's first visit should show them what they now have access to.",
+        what: "New subscribers land on a 'Best stories to start reading' page.",
+        image: subscriptionWelcome,
+        imageAlt:
+          "The Star website showing a Best stories to start reading page with a list of news articles.",
+        caption: "The first page after subscribing",
+      },
     ],
     sections: [
       {
@@ -280,7 +355,7 @@ const allCaseStudies: CaseStudy[] = [
       {
         heading: "Research",
         paragraphs: [
-          "I studied how more than 10 international publishers, including The Economist, The Washington Post, Barron's, Bloomberg and The Times, structure their plans: how many options they show, monthly versus yearly pricing, and extras such as student, group, gift and corporate plans.",
+          "I studied how more than 10 international publishers, including The Economist, The Washington Post, Barron's, Bloomberg and The Times, structure their plans: how many options they show, monthly versus yearly pricing, bundles, and extras such as student, group, gift and corporate plans.",
           "Most show just two or three core plans, which shaped the simple side-by-side plan cards in the new design.",
         ],
       },
@@ -288,7 +363,7 @@ const allCaseStudies: CaseStudy[] = [
         heading: "Usability testing",
         paragraphs: [
           "I tested the flow with 4 participants across four tasks: subscribing while logged out, subscribing while logged in, finding other plans such as ePaper and print, and buying an ePaper bundle.",
-          "Everyone completed a monthly or yearly subscription and preferred the new design. But 3 of the 4 could not find the other plans from the home page. The final design gives ePaper and print their own section on the subscription page.",
+          "Everyone completed a monthly or yearly subscription and preferred the new design. But 3 of the 4 could not find the other plans from the home page, so ePaper and print now have their own section on the subscription page.",
         ],
       },
     ],
@@ -322,6 +397,12 @@ const allCaseStudies: CaseStudy[] = [
     image: subscriptionCover,
     heroImage: subscriptionCover,
     gallery: [subscriptionGallery1, subscriptionGallery2, subscriptionGallery3, subscriptionGallery4],
+    galleryLabels: [
+      "Subscription page on desktop",
+      "Subscription page on tablet",
+      "Subscription page on a phone",
+      "Welcome page after subscribing",
+    ],
     behanceUrl: "",
     featured: {
       problem:
