@@ -34,6 +34,9 @@ import designSystemCover from "@/imports/design-system-cover.jpg";
 import designSystemGallery1 from "@/imports/design-system-gallery-1.webp";
 import designSystemGallery2 from "@/imports/design-system-gallery-2.webp";
 import designSystemGallery3 from "@/imports/design-system-gallery-3.webp";
+import designSystemTwoBrands from "@/imports/design-system-two-brands.webp";
+import designSystemBlocks from "@/imports/design-system-blocks.webp";
+import designSystemForYou from "@/imports/design-system-for-you.webp";
 import starpropertyCover from "@/imports/starproperty-cover.webp";
 import starpropertyGallery1 from "@/imports/starproperty-gallery-1.jpg";
 import starpropertyGallery2 from "@/imports/starproperty-gallery-2.webp";
@@ -88,8 +91,11 @@ export type CaseStudy = {
   highlights: Highlight[];
   // Add both of these to use the story layout: a short summary at the top and
   // each decision beside its screen. Decisions then replace the highlights.
-  summary?: { problem: string; solution: string; outcome: string };
+  // outcomeLabel replaces the word "Outcome", for work that isn't finished.
+  summary?: { problem: string; solution: string; outcome: string; outcomeLabel?: string };
   decisions?: Decision[];
+  // Optional closing section shown after the decisions.
+  closing?: Section;
   // Optional extra sections shown after the overview (e.g. "The challenge").
   sections?: Section[];
   role: string;
@@ -474,8 +480,51 @@ const allCaseStudies: CaseStudy[] = [
       "A shared Figma design system for Star Media Group's news websites, built so The Star and Majoriti can run on the same components while keeping their own look.",
     about: [
       "I'm building a shared Figma design system for Star Media Group's news websites, starting with The Star and Majoriti. One set of components powers both brands, which keep their own colours and logos.",
-      "To test it, I rebuilt around 20 real page templates with the system, including the home page, section pages such as Business and Lifestyle, the article page, For You, Bookmarks, My Library and Search. Together they use more than 4,000 component instances.",
     ],
+    summary: {
+      problem:
+        "Each brand and page had grown its own versions of the same cards, buttons and menus.",
+      solution:
+        "I'm building one set of Figma components that powers both The Star and Majoriti, each with its own colours and logo.",
+      outcome:
+        "In progress. I've rebuilt around 20 real page templates with it, using more than 4,000 component instances.",
+      outcomeLabel: "Where it stands",
+    },
+    decisions: [
+      {
+        title: "One system, many brands",
+        why: "Separate versions made pages inconsistent and slowed down both designers and developers.",
+        what: "The Star in red and Majoriti in blue are built from the same components, so a fix or improvement reaches both sites at once.",
+        image: designSystemTwoBrands,
+        imageAlt:
+          "The same news list component shown twice: with a red heading for The Star and a blue heading for Majoriti.",
+        caption: "The same list component for The Star (left) and Majoriti (right)",
+      },
+      {
+        title: "Reusable building blocks",
+        why: "The same cards, buttons and menus kept being made again for each brand and page.",
+        what: "One set of navigation, article cards, tabs, buttons, labels, widgets, ad slots, footers and icons, ready to assemble new pages quickly.",
+        image: designSystemBlocks,
+        imageAlt:
+          "Part of a page built from components: a grid of article cards, section headings and a news list.",
+        caption: "Article cards, headings and a news list, with placeholder content",
+      },
+      {
+        title: "Tested on real pages",
+        why: "The components have to hold up across very different layouts.",
+        what: "I rebuilt around 20 real page templates, including the home page, section pages such as Business and Lifestyle, the article page, For You, Bookmarks, My Library and Search.",
+        image: designSystemForYou,
+        imageAlt:
+          "The Star's For You page built with the system, with topic tags, a list of followed stories and a timeline of latest news.",
+        caption: "The For You page, rebuilt with the system",
+      },
+    ],
+    closing: {
+      heading: "What's next",
+      paragraphs: [
+        "I've prepared a workshop to bring designers and developers onto the system once it's ready.",
+      ],
+    },
     sections: [
       {
         heading: "Why a design system",
@@ -514,6 +563,7 @@ const allCaseStudies: CaseStudy[] = [
     image: designSystemCover,
     heroImage: designSystemCover,
     gallery: [designSystemGallery1, designSystemGallery2, designSystemGallery3],
+    galleryLabels: ["The Star home page", "Majoriti home page", "The Star For You page"],
     behanceUrl: "",
     featured: {
       problem:
