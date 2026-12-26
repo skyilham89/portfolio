@@ -31,7 +31,7 @@ export default function DesignGallery({ designs }: { designs: Design[] }) {
                 <ArrowUpRight size={20} />
               </span>
             </span>
-            <span className="mt-3 font-display text-[16px] font-medium leading-snug md:mt-4 md:text-[20px]">
+            <span className="mt-3 font-display text-[16px] font-semibold leading-snug md:mt-4 md:text-[20px]">
               {design.title}
             </span>
             <span className="mt-1 text-[15px] leading-snug text-muted-foreground md:text-[15px]">

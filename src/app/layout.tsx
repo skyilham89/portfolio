@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono, Manrope } from "next/font/google";
+import { JetBrains_Mono, Manrope, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import ScrollProgress from "@/components/ScrollProgress";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
 });
 
 const manrope = Manrope({
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
         url: "/og/home.jpg",
         width: 1200,
         height: 630,
-        alt: "Muhamad Ilham, UI/UX designer. Designing interfaces people actually feel.",
+        alt: "Muhamad Ilham, UI/UX designer. From first sketch to finished product.",
       },
     ],
   },
@@ -68,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${schibsted.variable} ${manrope.variable} ${jetbrains.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
