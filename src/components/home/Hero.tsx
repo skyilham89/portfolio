@@ -38,7 +38,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
 
           <div className="slide-up delay-2 col-span-12 flex flex-col justify-end gap-6 lg:col-span-3">
             <p className="max-w-md text-[18px] leading-relaxed text-body">
-              I&apos;m Muhamad Ilham, a senior UI/UX designer in Malaysia. At Star Media
+              I&apos;m Muhamad Ilham, a UI/UX designer in Malaysia. At Star Media
               Group I design news sites, apps, subscriptions and design systems, from
               research to developer handoff.
             </p>
