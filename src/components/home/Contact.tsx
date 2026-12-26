@@ -53,7 +53,7 @@ export default function Contact() {
             <div className="flex items-center gap-2">
               <a
                 href={`mailto:${EMAIL}`}
-                className="flex min-h-11 min-w-0 items-center break-all font-display text-[clamp(1.125rem,5vw,1.375rem)] font-medium underline-offset-4 hover:underline"
+                className="flex min-h-11 min-w-0 items-center break-all font-display text-[clamp(1.125rem,5vw,1.375rem)] font-semibold underline-offset-4 hover:underline"
               >
                 {EMAIL}
               </a>

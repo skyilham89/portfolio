@@ -5,7 +5,7 @@ import Gallery from "@/components/Gallery";
 
 const labelClass = "font-mono text-[14px] text-muted-foreground";
 const headingClass =
-  "font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.02em]";
+  "font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-[1.1] tracking-[-0.02em]";
 const bodyClass = "max-w-[62ch] text-[18px] leading-[1.65] text-body";
 
 export function StudySummary({ summary }: { summary: NonNullable<CaseStudy["summary"]> }) {
@@ -49,7 +49,7 @@ function DecisionRow({ decision }: { decision: Decision }) {
   return (
     <li className="grid items-center gap-8 py-10 md:grid-cols-12 md:gap-10 md:py-14">
       <div className="md:col-span-5">
-        <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-medium leading-[1.15] tracking-[-0.02em]">
+        <h3 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
           {decision.title}
         </h3>
         <p className={`${labelClass} mt-6`}>Why</p>

@@ -187,7 +187,7 @@ export default async function CaseStudyDetail({ params }: { params: Promise<{ sl
         >
           <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
             <span className="font-mono text-[14px] text-muted-foreground">Next case study</span>
-            <span className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.02em]">
+            <span className="font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
               {next.title}
             </span>
             <ArrowRight className="transition-transform group-hover:translate-x-1" />

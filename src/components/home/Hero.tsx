@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import { ArrowDownRight } from "lucide-react";
 import Marquee from "@/components/Marquee";
+import RotatingWord from "@/components/home/RotatingWord";
 
 const MARQUEE = [
   "Product Design",
@@ -10,7 +14,12 @@ const MARQUEE = [
   "Accessibility",
 ];
 
+const PRODUCTS = ["product", "website", "app", "component", "design system"];
+
 export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
+  // One pause button (on the moving strip) stops everything that moves here
+  const [paused, setPaused] = useState(false);
+
   const stats = [
     { value: "11+", label: "Years designing" },
     { value: "3", label: "Companies" },
@@ -27,11 +36,11 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
               <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
               Available for freelance opportunities
             </p>
-            <h1 className="text-[clamp(2.75rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.03em]">
-              <span className="headline-line">Designing </span>
-              <em className="headline-line delay-1 font-normal md:font-light">interfaces </em>
+            <h1 className="headline text-[clamp(2rem,calc(14vw-0.65rem),3.5rem)] leading-[1.04] tracking-[-0.045em] md:text-[clamp(3.5rem,8.4vw,7.75rem)]">
+              <span className="headline-line">From first sketch </span>
+              <span className="headline-line delay-1">to finished </span>
               <span className="headline-line delay-2">
-                people <span className="text-muted-foreground">actually feel.</span>
+                <RotatingWord words={PRODUCTS} paused={paused} />
               </span>
             </h1>
           </div>
@@ -59,7 +68,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse justify-end gap-1 bg-card p-6">
               <dt className="text-[15px] text-muted-foreground">{s.label}</dt>
-              <dd className="font-display text-[40px] font-medium leading-none tracking-tight">
+              <dd className="font-display text-[40px] font-semibold leading-none tracking-tight">
                 {s.value}
               </dd>
             </div>
@@ -67,7 +76,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
         </dl>
       </div>
 
-      <Marquee words={MARQUEE} />
+      <Marquee words={MARQUEE} paused={paused} onToggle={() => setPaused((v) => !v)} />
     </section>
   );
 }

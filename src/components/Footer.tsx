@@ -21,7 +21,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-ink text-paper">
       <div className="mx-auto flex max-w-[1320px] flex-col gap-10 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10">
-        <p className="font-display text-[clamp(3.5rem,12vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.03em]">
+        <p className="font-display text-[clamp(3.5rem,12vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.03em]">
           Ilham<span className="text-accent">.</span>
         </p>
         <div className="flex flex-col gap-1 font-mono text-[14px] text-paper/80 md:text-right">
