@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Muhamad Ilham, a Senior UI/UX and Product Designer at Star Media Group with 11+ years of web and mobile design experience.",
+    "About Muhamad Ilham, a UI/UX Designer at Star Media Group with 11+ years of web and mobile design experience.",
 };
 
 export default function About() {

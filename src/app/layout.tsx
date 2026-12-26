@@ -26,11 +26,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://skyilham89.github.io/portfolio/"),
   title: {
-    default: "Muhamad Ilham | Senior UI/UX & Product Designer",
+    default: "Muhamad Ilham | UI/UX Designer",
     template: "%s | Muhamad Ilham",
   },
   description:
-    "Portfolio of Muhamad Ilham, a Kuala Lumpur-based Senior UI/UX and Product Designer: case studies and designs for web and mobile products, design systems and games.",
+    "Portfolio of Muhamad Ilham, a Kuala Lumpur-based UI/UX Designer: case studies and designs for web and mobile products, design systems and games.",
   openGraph: {
     type: "website",
     siteName: "Muhamad Ilham | UI/UX Designer",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
         url: "/og/home.jpg",
         width: 1200,
         height: 630,
-        alt: "Muhamad Ilham, senior UI/UX designer. Designing interfaces people actually feel.",
+        alt: "Muhamad Ilham, UI/UX designer. Designing interfaces people actually feel.",
       },
     ],
   },
