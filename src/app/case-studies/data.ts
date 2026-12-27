@@ -55,6 +55,18 @@ import cheeseGallery1 from "@/imports/raining-cheese-gallery-1.webp";
 import cheeseGallery2 from "@/imports/raining-cheese-gallery-2.webp";
 import cheeseGallery3 from "@/imports/raining-cheese-gallery-3.webp";
 import cheeseGallery4 from "@/imports/raining-cheese-gallery-4.webp";
+import ringgitCover from "@/imports/ringgit-cover.webp";
+import ringgitBalance from "@/imports/ringgit-balance.webp";
+import ringgitShortcuts from "@/imports/ringgit-shortcuts.webp";
+import ringgitReview from "@/imports/ringgit-review.webp";
+import ringgitKillSwitch from "@/imports/ringgit-kill-switch.webp";
+import ringgitAssistant from "@/imports/ringgit-assistant.webp";
+import ringgitHome from "@/imports/ringgit-home.webp";
+import ringgitJars from "@/imports/ringgit-jars.webp";
+import ringgitTransfer from "@/imports/ringgit-transfer.webp";
+import ringgitDeposit from "@/imports/ringgit-deposit.webp";
+import ringgitInsights from "@/imports/ringgit-insights.webp";
+import ringgitSecurity from "@/imports/ringgit-security.webp";
 
 export type Highlight = {
   title: string;
@@ -124,6 +136,109 @@ export type CaseStudy = {
 };
 
 const allCaseStudies: CaseStudy[] = [
+  {
+    slug: "ringgit-digital-bank",
+    title: "Ringgit Digital Bank (concept)",
+    client: "Personal concept",
+    description:
+      "A concept for a Malaysian digital bank that covers everyday banking, savings and fixed deposits, while keeping money easy to understand and security easy to find.",
+    about: [
+      "Ringgit is a concept, not a real bank. I designed it and built it as a prototype you can click through, from opening an account to sending money, paying bills, saving and placing a fixed deposit.",
+      "It runs on sample data. The names, balances and transactions are made up, and nothing connects to a real bank.",
+    ],
+    summary: {
+      problem:
+        "Full-service banking apps can feel cluttered, while simpler digital banks often offer less.",
+      solution:
+        "Designed one app that covers everyday banking, with a balance that adds up and security people can see.",
+      outcome:
+        "A working prototype with sample data. It hasn't been tested with customers, so there are no results to report yet.",
+      outcomeLabel: "Where it stands",
+    },
+    decisions: [
+      {
+        title: "A balance that adds up",
+        why: "My first version showed a total that didn't match the amounts below it. People can't trust a number they can't add up.",
+        what: "The total is now the everyday account plus savings jars: money you can use today. Fixed deposits are locked, so they sit on their own card further down.",
+        image: ringgitBalance,
+        phoneCloseUp: true,
+        imageAlt:
+          "Top of the home screen. A total balance of RM 24,360.55, with the everyday account at RM 12,840.55 and jars at RM 11,520.00 shown below it.",
+        caption: "The two amounts below the total add up to it",
+      },
+      {
+        title: "Everyday jobs on the home screen",
+        why: "Paying the same person or settling a bill are things people do often, so they shouldn't be several screens deep.",
+        what: "Recent payees and common bills sit on the home screen, one tap away. Less common services are kept under More.",
+        image: ringgitShortcuts,
+        phoneCloseUp: true,
+        imageAlt:
+          "Send again row with four recent payees, above a JomPAY row with shortcuts for electricity, water and phone bills.",
+        caption: "Send again and JomPAY shortcuts on the home screen",
+      },
+      {
+        title: "A clear check before money leaves",
+        why: "Approving a payment should be a moment to spot a mistake, not just another code to type.",
+        what: "Before approving with Face ID, people see the amount, who it's going to and which account it comes from. The request expires after 45 seconds.",
+        image: ringgitReview,
+        imageAlt:
+          "Approval sheet for sending RM 100.00 to Aisyah Rahman at Maybank, with Approve with Face ID and Reject buttons.",
+        caption: "Reviewing a transfer before approving it",
+      },
+      {
+        title: "An emergency stop you can find",
+        why: "Security tools are often buried in settings, which is no help when someone thinks they're being scammed.",
+        what: "The kill switch is on both the home and security screens. It explains exactly what will be frozen, and how to get access back, before anyone confirms.",
+        image: ringgitKillSwitch,
+        imageAlt:
+          "Activate Kill Switch sheet listing what will happen: accounts frozen, cards locked and all sessions logged out, with Freeze everything now and Cancel buttons.",
+        caption: "What the kill switch does, before you confirm",
+      },
+      {
+        title: "An assistant that asks first",
+        why: "Typing a request can be quicker than finding the right menu, but a payment should never go out by surprise.",
+        what: "People can type something like \"Send RM50 to Aisyah\". The assistant repeats the details back, and the payment goes through the same approval step as any other. In the prototype it follows set rules rather than a live AI model.",
+        image: ringgitAssistant,
+        phoneCloseUp: true,
+        imageAlt:
+          "Chat where the user types Send RM50 to Aisyah. The assistant repeats the amount, name and bank, and shows an approve button.",
+        caption: "The assistant confirms the details before anything is sent",
+      },
+    ],
+    sections: [
+      {
+        heading: "Research",
+        paragraphs: [
+          "I compared existing banking apps, including Bank Islam, GXBank, AEON Bank and CIMB OCTO, to see what people in Malaysia already expect: DuitNow transfers, JomPAY bills, QR payments and savings pockets.",
+          "Keeping those familiar patterns meant I could put the effort into the parts that felt confusing or hidden.",
+        ],
+      },
+    ],
+    closing: {
+      heading: "What I'd do next",
+      paragraphs: [
+        "I'd test the prototype with people who use banking apps every day, starting with three tasks: explaining what their total balance includes, paying a repeat payee and finding the kill switch.",
+      ],
+    },
+    highlights: [],
+    role: "UI/UX Designer",
+    duration: "Oct 2026",
+    tools: ["React", "Vite"],
+    year: "2026",
+    tags: ["Mobile App", "Product Design", "Prototype"],
+    image: ringgitCover,
+    heroImage: ringgitCover,
+    gallery: [ringgitHome, ringgitJars, ringgitTransfer, ringgitDeposit, ringgitInsights, ringgitSecurity],
+    galleryLabels: [
+      "Home screen",
+      "Savings jars",
+      "Sending money",
+      "Placing a fixed deposit",
+      "Spending insights",
+      "Security settings",
+    ],
+    behanceUrl: "",
+  },
   {
     slug: "kirana-media-super-app",
     title: "Kirana Media Super-App",
