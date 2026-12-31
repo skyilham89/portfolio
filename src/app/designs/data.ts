@@ -10,7 +10,7 @@ import starpropertyFull from "@/imports/designs/starproperty-full.webp";
 import widgetWatch from "@/imports/widget-watch.webp";
 import wildroot from "@/imports/designs/wildroot.webp";
 import thestarIcons from "@/imports/designs/thestar-icons.webp";
-import bimbApp from "@/imports/designs/bimb-app.webp";
+import bankingApp from "@/imports/designs/banking-app.webp";
 import rainingCheese from "@/imports/designs/raining-cheese.webp";
 import sayurRuntuh from "@/imports/designs/sayur-runtuh.webp";
 
@@ -25,7 +25,7 @@ export type Design = {
 // Newest first. Both the Designs page and the home page follow this order, so
 // add new pieces at the top.
 export const designs: Design[] = [
-  { id: 9, title: "Banking App Quick Transfer", category: "Mobile App Concept", image: bimbApp }, // Oct 2026
+  { id: 9, title: "Banking App Quick Transfer", category: "Mobile App Concept", image: bankingApp }, // Oct 2026
   { id: 7, title: "WildRoot Wildlife App", category: "Mobile App Concept", image: wildroot }, // date not confirmed
   { id: 1, title: "Rewards Landing Page", category: "Web UI", image: dribbble1 }, // May 2026
   { id: 2, title: "Reward Theme & Dark Mode", category: "Mobile UI", image: dribbble2 }, // 5 Feb 2026
