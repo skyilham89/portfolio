@@ -143,7 +143,7 @@ export default function Navigation() {
           href="/"
           onClick={() => setOpen(false)}
           className={`flex min-h-11 items-center gap-2 rounded-full px-4 transition-all duration-300 ${
-            scrolled ? "bg-foreground text-background" : "-ml-4 text-foreground"
+            scrolled ? "bg-foreground text-background focus-visible:outline-foreground" : "-ml-4 text-foreground"
           }`}
         >
           <span className="size-2 rounded-full bg-accent ring-1 ring-foreground/30" />
@@ -165,7 +165,7 @@ export default function Navigation() {
               aria-current={isActive(link) ? "true" : undefined}
               className={`relative rounded-full px-4 py-2 text-[15px] transition-colors ${
                 isActive(link)
-                  ? "text-on-accent"
+                  ? "text-on-accent focus-visible:outline-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -175,7 +175,7 @@ export default function Navigation() {
                   // but not across a page change, where the scroll jump throws it off.
                   key={pathname}
                   layoutId={`nav-pill-${pathname}`}
-                  className="absolute inset-0 rounded-full bg-accent"
+                  className="absolute inset-0 rounded-full bg-accent ring-1 ring-inset ring-on-accent/55"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -189,7 +189,7 @@ export default function Navigation() {
           <NavLink
             href="/#contact"
             section="contact"
-            className="hidden rounded-full bg-foreground px-5 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5 lg:block"
+            className="hidden rounded-full bg-accent px-5 py-3 text-[15px] text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground transition-transform hover:-translate-y-0.5 lg:block"
           >
             Let&apos;s talk
           </NavLink>
@@ -225,7 +225,11 @@ export default function Navigation() {
               section={link.section}
               aria-current={isActive(link) ? "true" : undefined}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 font-display text-[18px] transition-colors hover:bg-secondary"
+                className={`block rounded-xl px-4 py-3 font-display text-[18px] transition-colors ${
+                  isActive(link)
+                    ? "bg-accent text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground"
+                    : "hover:bg-secondary"
+                }`}
               >
                 {link.label}
               </NavLink>

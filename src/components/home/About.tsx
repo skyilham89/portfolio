@@ -97,7 +97,7 @@ export default function About() {
 
             <Link
               href="/about"
-              className="group mt-12 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-6 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5"
+              className="group mt-12 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground transition-transform hover:-translate-y-0.5"
             >
               Full experience
               <ArrowUpRight

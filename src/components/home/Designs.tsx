@@ -18,7 +18,7 @@ export default function Designs() {
 
         <Link
           href="/designs"
-          className="group mt-12 inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3 text-[15px] transition-colors hover:bg-foreground hover:text-background"
+          className="group mt-12 inline-flex items-center gap-2 rounded-full border border-foreground px-6 py-3 text-[15px] transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-foreground"
         >
           View all designs
           <ArrowUpRight

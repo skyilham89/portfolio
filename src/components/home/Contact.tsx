@@ -112,7 +112,7 @@ export default function Contact() {
           </label>
           <button
             type="submit"
-            className="flex items-center justify-center gap-2 rounded-xl bg-foreground px-6 py-4 text-[16px] text-background transition-transform active:scale-[0.98]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-[16px] text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground transition-transform active:scale-[0.98]"
           >
             Write the email
             <ArrowUpRight size={18} />
