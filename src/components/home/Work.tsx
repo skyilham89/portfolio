@@ -146,7 +146,7 @@ export default function Work({ projects }: { projects: Project[] }) {
                 aria-pressed={tag === f.tag}
                 className={`min-h-11 rounded-full border px-4 text-[15px] transition-colors ${
                   tag === f.tag
-                    ? "border-foreground bg-foreground text-background"
+                    ? "border-on-accent/55 bg-accent text-on-accent focus-visible:outline-foreground"
                     : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"
                 }`}
               >
@@ -189,7 +189,7 @@ export default function Work({ projects }: { projects: Project[] }) {
 
         <Link
           href="/case-studies"
-          className="group mt-12 inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground px-6 text-[15px] transition-colors hover:bg-foreground hover:text-background"
+          className="group mt-12 inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground px-6 text-[15px] transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-foreground"
         >
           Read the case study summaries
           <ArrowUpRight

@@ -76,7 +76,7 @@ export default function RootLayout({
         <MotionProvider>
           <a
             href="#main"
-            className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-foreground px-5 py-3 text-[15px] text-background focus:translate-y-0"
+            className="fixed left-4 top-4 z-[80] -translate-y-24 rounded-full bg-foreground px-5 py-3 text-[15px] text-background focus:translate-y-0 focus-visible:outline-foreground"
           >
             Skip to content
           </a>

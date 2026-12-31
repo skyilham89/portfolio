@@ -18,13 +18,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/"
-          className="flex min-h-12 items-center rounded-full bg-foreground px-6 text-[15px] text-background"
+          className="flex min-h-12 items-center rounded-full bg-accent px-6 text-[15px] text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground"
         >
           Go to the home page
         </Link>
         <Link
           href="/case-studies"
-          className="flex min-h-12 items-center rounded-full border border-foreground px-6 text-[15px] transition-colors hover:bg-foreground hover:text-background"
+          className="flex min-h-12 items-center rounded-full border border-foreground px-6 text-[15px] transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-foreground"
         >
           See case studies
         </Link>

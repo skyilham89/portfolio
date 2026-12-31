@@ -53,7 +53,7 @@ export default function Hero({ caseStudyCount }: { caseStudyCount: number }) {
             </p>
             <a
               href="#work"
-              className="group flex min-h-12 w-fit items-center gap-2 rounded-full bg-foreground px-6 py-3 text-[15px] text-background transition-transform hover:-translate-y-0.5"
+              className="group flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 text-[15px] text-on-accent ring-1 ring-inset ring-on-accent/55 focus-visible:outline-foreground transition-transform hover:-translate-y-0.5"
             >
               See the work
               <ArrowDownRight
